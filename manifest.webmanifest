@@ -1,0 +1,23 @@
+{
+ "id": "/playground/",
+ "name": "어린이 놀이터",
+ "short_name": "어린이 놀이터",
+ "lang": "ko",
+ "start_url": "/playground/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#46a02f",
+ "theme_color": "#46a02f",
+ "icons": [
+  {
+   "src": "/playground/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/playground/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
