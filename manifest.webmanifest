@@ -1,7 +1,7 @@
 {
  "id": "/playground/",
- "name": "어린이 놀이터",
- "short_name": "어린이 놀이터",
+ "name": "현재 놀이터",
+ "short_name": "현재 놀이터",
  "lang": "ko",
  "start_url": "/playground/",
  "scope": "/",

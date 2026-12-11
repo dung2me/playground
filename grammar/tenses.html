@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammar in Hensie 3: Past, Present, or Future?</title>
+<style>
+/* Hallmark · genre: modern-minimal · theme: custom */
+:root {
+  --color-bg: #fffaf0;
+  --color-card: #ffffff;
+  --color-ink: #26303b;
+  --color-sub: #5b6672;
+  --color-line: #e6dcc8;
+  --color-one: #2f6fe4;
+  --color-one-soft: #e3edff;
+  --color-many: #e8731a;
+  --color-many-soft: #ffeedd;
+  --color-good: #1f9d55;
+  --color-good-soft: #dcf5e6;
+  --color-bad: #d6453d;
+  --color-star: #ffc81e;
+  --color-past: #7b4bb7;
+  --color-past-soft: #efe6fb;
+  --color-present: #14866d;
+  --color-present-soft: #dff4ee;
+  --color-future: #d6336c;
+  --color-future-soft: #fde4ec;
+  --color-white: #ffffff;
+  --color-paper: #f3efe4;
+  --color-shadow: var(--color-shadow);
+  --font-body: "Segoe UI", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --radius: 22px;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--color-bg); color: var(--color-ink); font-family: var(--font-body); font-size: 20px; line-height: 1.5; }
+main { max-width: 880px; margin: 0 auto; padding: 24px 20px 80px; }
+h1 { font-size: clamp(30px, 6vw, 44px); margin: 12px 0 6px; line-height: 1.15; }
+h2 { font-size: clamp(24px, 4.5vw, 30px); margin: 56px 0 8px; }
+p { margin: 6px 0; }
+.sub { color: var(--color-sub); }
+.one { color: var(--color-one); font-weight: 800; }
+.many { color: var(--color-many); font-weight: 800; }
+.card { background: var(--color-card); border: 2px solid var(--color-line); border-radius: var(--radius); padding: 22px; margin-top: 16px; }
+button { font: inherit; cursor: pointer; border: 0; }
+button:focus-visible, .slot:focus-visible { outline: 4px solid var(--color-ink); outline-offset: 3px; }
+.btn { background: var(--color-ink); color: var(--color-white); border-radius: 999px; padding: 10px 22px; font-weight: 700; transition: transform .15s; }
+.btn:hover { transform: translateY(-2px); }
+.btn.alt { background: var(--color-card); color: var(--color-ink); border: 2px solid var(--color-ink); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* ---- 1. 규칙 카드 ---- */
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 16px; }
+.rule { border-radius: var(--radius); padding: 22px; border: 3px solid; }
+.rule.one { background: var(--color-one-soft); border-color: var(--color-one); font-weight: 400; color: var(--color-ink); }
+.rule.many { background: var(--color-many-soft); border-color: var(--color-many); font-weight: 400; color: var(--color-ink); }
+.rule h3 { margin: 0 0 4px; font-size: 26px; }
+.rule .big { font-size: 34px; font-weight: 800; margin: 10px 0; }
+.faces { display: flex; gap: 6px; min-height: 52px; }
+.faces svg { width: 52px; height: 52px; }
+.rule.one .faces svg { color: var(--color-one); }
+.rule.many .faces svg { color: var(--color-many); }
+.s-one, .s-many { border-radius: 8px; padding: 0 5px; color: var(--color-white); }
+.s-one { background: var(--color-one); }
+.s-many { background: var(--color-many); }
+.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.pairs div { background: var(--color-card); border-radius: 14px; padding: 10px 14px; border: 2px solid var(--color-line); }
+.pairs b.one { font-size: 26px; } .pairs b.many { font-size: 26px; }
+
+/* ---- 2. 애니메이션 ---- */
+.stage { text-align: center; }
+.stage .faces { justify-content: center; min-height: 80px; }
+.stage .faces svg { width: 76px; height: 76px; }
+.stage.mode-one .faces svg { color: var(--color-one); }
+.stage.mode-many .faces svg { color: var(--color-many); }
+.faces svg.hop { animation: hop .7s ease-in-out infinite; }
+.faces svg.hop:nth-child(2) { animation-delay: .15s; }
+.faces svg.hop:nth-child(3) { animation-delay: .3s; }
+@keyframes hop { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-26px); } }
+.sentence { font-size: clamp(32px, 7vw, 52px); font-weight: 800; margin: 14px 0 8px; white-space: nowrap; }
+.sentence .tail { display: inline-block; overflow: hidden; vertical-align: bottom; max-width: 0; opacity: 0; transition: max-width .6s, opacity .6s; border-radius: 8px; color: var(--color-white); }
+.stage.mode-one #vs { max-width: 1ch; opacity: 1; background: var(--color-one); }
+.stage.mode-many #ns { max-width: 1ch; opacity: 1; background: var(--color-many); }
+.stage-note { font-size: 22px; min-height: 66px; }
+.dots { display: flex; justify-content: center; gap: 8px; margin: 8px 0; }
+
+/* ---- 3. 두 개 중 고르기 ---- */
+.quiz-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.progress { display: flex; gap: 6px; flex-wrap: wrap; }
+.progress i { width: 18px; height: 18px; border-radius: 50%; background: var(--color-line); display: block; }
+.progress i.now { background: var(--color-ink); }
+.progress i.done { background: var(--color-good); }
+.qsent { font-size: clamp(28px, 6vw, 42px); font-weight: 800; text-align: center; margin: 14px 0; }
+.blank { display: inline-block; min-width: 3.2ch; border-bottom: 5px solid var(--color-ink); color: var(--color-good); }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.choice { background: var(--color-card); border: 3px solid var(--color-ink); border-radius: var(--radius); padding: 18px 8px; font-size: clamp(26px, 6vw, 38px); font-weight: 800; transition: transform .15s, background .15s; }
+.choice:hover { transform: translateY(-2px); background: var(--color-paper); }
+.choice.good { background: var(--color-good-soft); border-color: var(--color-good); }
+.choice.bad { border-color: var(--color-bad); animation: shake .4s; }
+@keyframes shake { 25% { transform: translateX(-9px); } 75% { transform: translateX(9px); } }
+.msg { text-align: center; min-height: 36px; font-size: 22px; font-weight: 700; margin-top: 12px; }
+.msg.good { color: var(--color-good); } .msg.bad { color: var(--color-bad); }
+.result { text-align: center; }
+.result .score { font-size: 48px; font-weight: 800; }
+
+/* ---- 4. 드래그 앤 드롭 ---- */
+.bank { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; padding: 16px; border-radius: var(--radius); background: var(--color-paper); border: 2px dashed var(--color-sub); min-height: 80px; }
+.chip { background: var(--color-card); border: 3px solid var(--color-ink); border-radius: 16px; padding: 8px 20px; font-size: 30px; font-weight: 800; touch-action: none; user-select: none; -webkit-user-select: none; transition: box-shadow .15s; }
+.chip:hover { box-shadow: 0 4px 0 var(--color-ink); }
+.chip.sel { background: var(--color-star); }
+.chip.drag { position: relative; z-index: 20; box-shadow: 0 10px 18px var(--color-shadow); cursor: grabbing; }
+.chip:disabled { opacity: .25; cursor: default; box-shadow: none; }
+.dsent { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: clamp(24px, 5vw, 34px); font-weight: 700; padding: 14px 6px; border-bottom: 2px solid var(--color-line); }
+.dsent:last-of-type { border-bottom: 0; }
+.dnum { width: 40px; height: 40px; border-radius: 50%; background: var(--color-ink); color: var(--color-white); display: inline-grid; place-items: center; font-size: 22px; flex: none; }
+.slot { min-width: 140px; min-height: 58px; border: 3px dashed var(--color-sub); border-radius: 14px; display: inline-grid; place-items: center; padding: 0 12px; background: var(--color-card); }
+.slot.over { border-color: var(--color-ink); background: var(--color-star); }
+.slot.ok { border: 3px solid var(--color-good); background: var(--color-good-soft); color: var(--color-good); }
+.slot.no { border-color: var(--color-bad); animation: shake .4s; }
+
+/* ---- 별 폭죽 ---- */
+#stars { position: fixed; inset: 0; z-index: 50; pointer-events: none; display: none; overflow: hidden; }
+#stars.on { display: block; }
+.star { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; color: var(--color-star); animation: fly 2.2s ease-out forwards; }
+.star.hero { width: 220px; height: 220px; margin: -110px 0 0 -110px; animation: pop 2.6s ease-out forwards; }
+@keyframes fly { 0% { transform: translate(0,0) scale(.2) rotate(0); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(var(--rot)); opacity: 0; } }
+@keyframes pop { 0% { transform: scale(0) rotate(-40deg); } 30% { transform: scale(1.2) rotate(8deg); } 55% { transform: scale(1) rotate(0); } 85% { opacity: 1; } 100% { transform: scale(1) rotate(0); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .faces svg.hop, .choice.bad, .slot.no { animation: none; }
+  .star { animation-duration: .01s; animation-delay: 1.8s; }
+  .sentence .tail, .choice, .btn { transition: none; }
+}
+
+/* ---- 대명사 ---- */
+.pp { display: grid; grid-template-columns: 1fr 40px 1fr; align-items: center; text-align: center; font-size: 30px; padding: 4px 0; }
+.pp-head { font-size: 17px; color: var(--color-sub); }
+.pp b { background: var(--color-white); border-radius: 12px; padding: 2px 8px; }
+.pnote { margin-top: 12px; font-size: 20px; }
+.psent { font-size: clamp(30px, 6vw, 46px); font-weight: 800; margin: 14px 0 8px; }
+.psent .np { border-bottom: 5px solid var(--color-ink); padding: 0 4px; }
+.psent .np.pro { border-bottom: 0; color: var(--color-white); border-radius: 12px; padding: 0 10px; animation: pop2 .5s; display: inline-block; }
+.psent .pro-one { background: var(--color-one); }
+.psent .pro-many { background: var(--color-many); }
+@keyframes pop2 { 0% { transform: scale(.4); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .psent .np.pro { animation: none; } }
+
+/* ---- 시제 ---- */
+.rule.past { background: var(--color-past-soft); border-color: var(--color-past); }
+.rule.present { background: var(--color-present-soft); border-color: var(--color-present); }
+.rule.future { background: var(--color-future-soft); border-color: var(--color-future); }
+.rule h3.past, .tv-past { color: var(--color-past); }
+.rule h3.present, .tv-present { color: var(--color-present); }
+.rule h3.future, .tv-future { color: var(--color-future); }
+.rule .big { font-size: 28px; }
+.timeline { position: relative; height: 150px; margin: 10px 0 0; }
+.tl-line { position: absolute; left: 4%; right: 4%; top: 100px; height: 8px; border-radius: 4px; background: linear-gradient(to right, var(--color-past), var(--color-present), var(--color-future)); }
+.tl-face { position: absolute; top: 20px; width: 76px; height: 76px; margin-left: -38px; transition: left .8s ease-in-out, color .4s; }
+.tl-stop { position: absolute; top: 88px; transform: translateX(-50%); width: 34px; height: 34px; border-radius: 50%; border: 5px solid var(--color-white); padding: 0; }
+.tl-stop[data-k="past"] { left: 14%; background: var(--color-past); }
+.tl-stop[data-k="present"] { left: 50%; background: var(--color-present); }
+.tl-stop[data-k="future"] { left: 86%; background: var(--color-future); }
+.tl-stop.on { box-shadow: 0 0 0 4px var(--color-ink); }
+.tl-lab { position: absolute; top: 124px; transform: translateX(-50%); font-size: 17px; font-weight: 700; white-space: nowrap; }
+.tv { display: inline-block; font-weight: 800; border-radius: 12px; padding: 0 10px; background: var(--color-white); border: 3px solid currentColor; animation: pop2 .5s; }
+.vchips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 10px 0; }
+.vchip { background: var(--color-card); border: 2px solid var(--color-ink); border-radius: 999px; padding: 4px 16px; font-weight: 700; }
+.vchip.on { background: var(--color-ink); color: var(--color-white); }
+.tsent { min-height: 2.6em; }
+.choices.three { grid-template-columns: repeat(3, 1fr); }
+.choices.three .choice { font-size: clamp(20px, 4.6vw, 32px); padding: 14px 4px; }
+.choice small { display: block; font-size: 15px; font-weight: 400; color: var(--color-sub); }
+.choice.t-past { border-color: var(--color-past); }
+.choice.t-present { border-color: var(--color-present); }
+.choice.t-future { border-color: var(--color-future); }
+.choice.bad { border-color: var(--color-bad); }
+mark.clue { background: var(--color-star); color: var(--color-ink); border-radius: 8px; padding: 0 6px; }
+@media (prefers-reduced-motion: reduce) { .tv { animation: none; } .tl-face { transition: none; } }
+a.navlink { text-decoration: none; display: inline-block; margin-top: 8px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="face" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="currentColor"/><circle cx="21" cy="26" r="4" fill="#fff"/><circle cx="39" cy="26" r="4" fill="#fff"/><circle cx="21" cy="27" r="2" fill="#26303b"/><circle cx="39" cy="27" r="2" fill="#26303b"/><path d="M19 38 Q30 49 41 38" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.4 5.7 21.1l1.5-7.1L1.8 9.2 9 8.4z" fill="currentColor" stroke="#e0a000" stroke-width="1" stroke-linejoin="round"/></symbol>
+</svg>
+
+<main>
+  <a class="btn alt navlink" href="index.html">&#9664; Grammar in Hensie</a>
+  <h1>Past, Present, or Future?</h1>
+  <p class="sub">같은 말도 <span class="tv-past" style="font-weight:800">어제</span>, <span class="tv-present" style="font-weight:800">지금</span>, <span class="tv-future" style="font-weight:800">내일</span>에 따라 모양이 바뀌어요.</p>
+  <div class="row" style="margin-top:12px"><button class="btn alt" id="hear-all" type="button">소리 듣기 켜짐</button></div>
+
+  <h2>1. 같은 문장, 세 가지 버전</h2>
+  <div class="rules">
+    <div class="rule past">
+      <h3 class="past">Past 과거</h3>
+      <p>이미 끝난 일. <b>어제</b>, 지난번</p>
+      <div class="big">Yesterday, I play<span class="tv-past">ed</span> ball.</div>
+      <p>동사 끝에 <b>ed</b>. 모양이 바뀌는 것도 있어요: ate, went, saw</p>
+      <button class="btn" type="button" data-say="Yesterday, I played ball.">듣기</button>
+    </div>
+    <div class="rule present">
+      <h3 class="present">Present 현재</h3>
+      <p>지금, 매일 하는 일. <b>오늘</b></p>
+      <div class="big">Today, I play ball.</div>
+      <p>동사 그대로. 하나(he, she, it)면 <b>s</b>: plays</p>
+      <button class="btn" type="button" data-say="Today, I play ball.">듣기</button>
+    </div>
+    <div class="rule future">
+      <h3 class="future">Future 미래</h3>
+      <p>앞으로 할 일. <b>내일</b></p>
+      <div class="big">Tomorrow, I <span class="tv-future">will</span> play ball.</div>
+      <p><b>will</b> + 동사 그대로 (will plays는 안 돼요)</p>
+      <button class="btn" type="button" data-say="Tomorrow, I will play ball.">듣기</button>
+    </div>
+  </div>
+
+  <h2>2. 움직이는 시간 여행</h2>
+  <div class="card stage" id="tstage">
+    <div class="vchips" id="vchips"></div>
+    <div class="timeline">
+      <div class="tl-line"></div>
+      <svg class="tl-face hop" id="tl-face" viewBox="0 0 60 60"><use href="#face"/></svg>
+      <button class="tl-stop" data-k="past" type="button" aria-label="어제"></button>
+      <button class="tl-stop" data-k="present" type="button" aria-label="오늘"></button>
+      <button class="tl-stop" data-k="future" type="button" aria-label="내일"></button>
+      <span class="tl-lab tv-past" style="left:14%">어제</span>
+      <span class="tl-lab tv-present" style="left:50%">오늘</span>
+      <span class="tl-lab tv-future" style="left:86%">내일</span>
+    </div>
+    <div class="psent" id="t-sent"></div>
+    <div class="stage-note" id="t-note"></div>
+    <div class="row" style="justify-content:center">
+      <button class="btn alt" type="button" id="t-say">듣기</button>
+    </div>
+    <div class="dots sub" id="t-auto">저절로 움직여요. 동그라미나 단어를 누르면 멈춰요.</div>
+  </div>
+
+  <h2>3. 훈련: 세 가지 버전 맞추기 (3문제 x 4판)</h2>
+  <div class="card" id="dnd3"></div>
+
+  <h2>4. 기본 문장: 과거, 현재, 미래? (10문제)</h2>
+  <div class="card" id="tq1"></div>
+
+  <h2>5. 심화 문장: 과거, 현재, 미래? (12문제)</h2>
+  <p class="sub">시간을 알려 주는 말이 없거나, 모양이 바뀌는 동사도 나와요.</p>
+  <div class="card" id="tq2"></div>
+</main>
+<div id="stars" aria-hidden="true"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const faces = n => Array.from({ length: n }, () => '<svg viewBox="0 0 60 60"><use href="#face"/></svg>').join('');
+let hearing = true;
+function say(t) {
+  if (!hearing || !('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 0.8;
+  speechSynthesis.speak(u);
+}
+$('#hear-all').onclick = e => { hearing = !hearing; e.target.textContent = hearing ? '소리 듣기 켜짐' : '소리 듣기 꺼짐'; };
+document.querySelectorAll('[data-say]').forEach(b => b.onclick = () => say(b.dataset.say));
+
+/* ---- 별 폭죽 ---- */
+function starBurst(n) {
+  const box = $('#stars'); box.innerHTML = ''; box.classList.add('on');
+  const mk = cls => { const d = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); d.setAttribute('viewBox', '0 0 24 24'); d.setAttribute('class', cls); d.innerHTML = '<use href="#star"/>'; box.appendChild(d); return d; };
+  mk('star hero');
+  for (let i = 0; i < n; i++) {
+    const s = mk('star'), a = Math.random() * 6.283, r = 160 + Math.random() * Math.min(innerWidth, innerHeight) * .45;
+    s.style.setProperty('--dx', Math.cos(a) * r + 'px'); s.style.setProperty('--dy', Math.sin(a) * r + 'px');
+    s.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg'); s.style.animationDelay = (Math.random() * .5) + 's';
+  }
+  setTimeout(() => box.classList.remove('on'), 3200);
+}
+
+/* ---- 끌어다 놓기 (공용) ---- */
+// DS: [앞, 정답, 뒤]
+function makeDnd(root, rounds, intro, wrongMsg) {
+  const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+  const d$ = s => root.querySelector(s), all = s => root.querySelectorAll(s);
+  let sel = null, dragged = false, okCount = 0, round = 0, DS = rounds[0];
+  const slotAt = e => document.elementsFromPoint(e.clientX, e.clientY).find(el => el.classList && el.classList.contains('slot') && root.contains(el));
+  function build() {
+    okCount = 0; sel = null; DS = rounds[round];
+    root.innerHTML = `<p>${intro} <b>(${round + 1} / ${rounds.length} 판)</b></p><div class="bank"></div><div class="dsents"></div><div class="msg" aria-live="polite"></div><div class="row" style="justify-content:center"><button class="btn alt" type="button">처음부터 다시</button></div>`;
+    d$('.dsents').innerHTML = DS.map((d, i) => `<div class="dsent"><span class="dnum">${i + 1}</span>${d[0]}<span class="slot" tabindex="0" role="button" aria-label="빈칸 ${i + 1}" data-ans="${d[1]}"></span>${d[2]}</div>`).join('');
+    d$('.bank').innerHTML = shuffle(DS.map(d => d[1])).map(w => `<button class="chip" type="button" data-w="${w}">${w}</button>`).join('');
+    d$('.row button').onclick = () => { round = 0; build(); };
+    all('.slot').forEach(s => {
+      s.onclick = () => sel && place(sel, s);
+      s.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && sel) { e.preventDefault(); place(sel, s); } };
+    });
+    all('.chip').forEach(wire);
+  }
+  function wire(chip) {
+    let x0, y0, down = false, moving = false;
+    chip.onpointerdown = e => { if (chip.disabled) return; down = true; moving = false; x0 = e.clientX; y0 = e.clientY; chip.setPointerCapture(e.pointerId); };
+    chip.onpointermove = e => {
+      if (!down) return;
+      const dx = e.clientX - x0, dy = e.clientY - y0;
+      if (!moving && Math.hypot(dx, dy) > 8) { moving = true; chip.classList.add('drag'); }
+      if (moving) {
+        chip.style.transform = `translate(${dx}px,${dy}px)`;
+        all('.slot').forEach(s => s.classList.remove('over'));
+        const t = slotAt(e); if (t && !t.classList.contains('ok')) t.classList.add('over');
+      }
+    };
+    chip.onpointerup = e => {
+      if (!down) return; down = false;
+      if (moving) {
+        dragged = true; setTimeout(() => dragged = false, 0);
+        const t = slotAt(e);
+        chip.classList.remove('drag'); chip.style.transform = '';
+        all('.slot').forEach(s => s.classList.remove('over'));
+        if (t && !t.classList.contains('ok')) place(chip, t);
+      }
+    };
+    chip.onpointercancel = () => { down = false; chip.classList.remove('drag'); chip.style.transform = ''; };
+    chip.onclick = () => { // 누르기만 한 경우: 단어 선택
+      if (dragged) return;
+      all('.chip').forEach(c => c.classList.remove('sel'));
+      sel = sel === chip ? null : chip; if (sel) chip.classList.add('sel');
+    };
+  }
+  function place(chip, slot) {
+    if (slot.classList.contains('ok')) return;
+    const m = d$('.msg');
+    if (slot.dataset.ans === chip.dataset.w) {
+      slot.textContent = chip.dataset.w; slot.classList.add('ok');
+      chip.disabled = true; chip.classList.remove('sel'); sel = null; okCount++;
+      m.className = 'msg good'; m.textContent = '맞았어요!';
+      say(slot.parentElement.textContent.replace(/^\d+/, '').replace(/\s+/g, ' ').trim());
+      if (okCount === DS.length) {
+        if (round < rounds.length - 1) {
+          m.textContent = '이 판을 다 맞혔어요! 다음 판으로 가요.'; starBurst(14);
+          const nb = document.createElement('button'); nb.className = 'btn'; nb.type = 'button'; nb.textContent = '다음 판';
+          nb.onclick = () => { round++; build(); }; d$('.row').prepend(nb);
+        } else { m.textContent = '모두 맞혔어요! 별이 나와요!'; starBurst(36); }
+      }
+    } else {
+      slot.classList.add('no'); setTimeout(() => slot.classList.remove('no'), 450);
+      m.className = 'msg bad'; m.textContent = wrongMsg;
+    }
+  }
+  build();
+}
+
+
+/* ---- 시간 여행 ---- */
+const TK = ['past', 'present', 'future'], POS = [14, 50, 86];
+const TV = {
+  play: { t: ['Yesterday,', 'Today,', 'Tomorrow,'], pre: 'I', v: ['played', 'play', 'will play'], post: 'ball.' },
+  jump: { t: ['Yesterday,', 'Today,', 'Tomorrow,'], pre: 'the cat', v: ['jumped', 'jumps', 'will jump'], post: 'high.' },
+  eat: { t: ['Yesterday,', 'Today,', 'Tomorrow,'], pre: 'I', v: ['ate', 'eat', 'will eat'], post: 'an apple.' },
+  go: { t: ['Yesterday,', 'Today,', 'Tomorrow,'], pre: 'we', v: ['went', 'go', 'will go'], post: 'to the zoo.' },
+};
+const TNOTE = [
+  '<b>끝난 일</b>이에요. 동사 끝에 <b>ed</b>, 또는 ate, went처럼 모양이 바뀌어요.',
+  '<b>지금, 매일</b> 하는 일이에요. 동사 그대로, 하나면 s.',
+  '<b>앞으로</b> 할 일이에요. <b>will</b> + 동사 그대로.',
+];
+let tv = 'play', ti = 0, tauto = true, ttimer;
+function showT(i) {
+  ti = i; const d = TV[tv], k = TK[i];
+  const f = $('#tl-face'); f.style.left = POS[i] + '%'; f.style.color = `var(--color-${k})`;
+  $('#t-sent').innerHTML = `${d.t[i]} ${d.pre} <span class="tv tv-${k}">${d.v[i]}</span> ${d.post}`;
+  $('#t-note').innerHTML = TNOTE[i];
+  document.querySelectorAll('.tl-stop').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  if (!tauto) say(tText());
+}
+const tText = () => { const d = TV[tv]; return `${d.t[ti]} ${d.pre} ${d.v[ti]} ${d.post}`; };
+const tStop = () => { tauto = false; clearInterval(ttimer); $('#t-auto').textContent = ''; };
+$('#vchips').innerHTML = Object.keys(TV).map(v => `<button class="vchip${v === tv ? ' on' : ''}" type="button" data-v="${v}">${v}</button>`).join('');
+document.querySelectorAll('.vchip').forEach(b => b.onclick = () => { tStop(); tv = b.dataset.v; document.querySelectorAll('.vchip').forEach(c => c.classList.toggle('on', c === b)); showT(ti); });
+document.querySelectorAll('.tl-stop').forEach(b => b.onclick = () => { tStop(); showT(TK.indexOf(b.dataset.k)); });
+$('#t-say').onclick = () => say(tText());
+showT(0);
+ttimer = setInterval(() => showT((ti + 1) % 3), 3500);
+
+/* ---- 시제 고르기 (공용) ---- */
+// items: [문장, 정답(past|present|future), 힌트 말]
+const TLAB = { past: ['Past', '과거'], present: ['Present', '현재'], future: ['Future', '미래'] };
+function makeTense(root, items, intro) {
+  root.innerHTML = `<div class="quiz-top"><div>${intro}</div><div class="progress"></div></div><div class="qsent tsent"></div><div class="choices three">${TK.map(k => `<button class="choice t-${k}" type="button" data-k="${k}">${TLAB[k][0]}<small>${TLAB[k][1]}</small></button>`).join('')}</div><div class="msg" aria-live="polite"></div><div class="result" hidden></div>`;
+  const q$ = s => root.querySelector(s), parts = ['.qsent', '.choices', '.msg'];
+  let qi = 0, firstTry = 0, missed = false, locked = false;
+  const drawProg = () => q$('.progress').innerHTML = items.map((_, i) => `<i class="${i < qi ? 'done' : i === qi ? 'now' : ''}"></i>`).join('');
+  function show() {
+    missed = false; locked = false; drawProg();
+    q$('.qsent').textContent = items[qi][0];
+    q$('.msg').textContent = ''; q$('.msg').className = 'msg';
+    root.querySelectorAll('.choice').forEach(b => { b.disabled = false; b.classList.remove('good', 'bad'); b.onclick = () => pick(b); });
+  }
+  function pick(btn) {
+    if (locked) return;
+    const [sent, ans, clue] = items[qi], m = q$('.msg');
+    if (btn.dataset.k === ans) {
+      locked = true; if (!missed) firstTry++;
+      btn.classList.add('good');
+      q$('.qsent').innerHTML = sent.replace(clue, `<mark class="clue">${clue}</mark>`);
+      m.className = 'msg good'; m.textContent = `맞았어요! 힌트는 "${clue}"`;
+      say(sent); qi++; setTimeout(() => qi < items.length ? show() : finish(), 2600);
+    } else {
+      missed = true; btn.classList.add('bad'); btn.disabled = true;
+      m.className = 'msg bad'; m.textContent = '시간을 알려 주는 말과 동사 모양을 찾아봐요.';
+    }
+  }
+  function finish() {
+    drawProg(); parts.forEach(s => q$(s).hidden = true);
+    const r = q$('.result'); r.hidden = false;
+    r.innerHTML = `<div class="score">${firstTry} / ${items.length}</div><p>한 번에 맞힌 개수예요. 끝까지 해냈어요!</p><button class="btn" type="button">다시 하기</button>`;
+    r.querySelector('button').onclick = () => { qi = 0; firstTry = 0; r.hidden = true; parts.forEach(s => q$(s).hidden = false); show(); };
+    starBurst(firstTry === items.length ? 30 : 16);
+  }
+  show();
+}
+
+makeDnd($('#dnd3'), [[
+  ['Yesterday, I', 'played', 'ball.'],
+  ['Today, I', 'play', 'ball.'],
+  ['Tomorrow, I', 'will play', 'ball.'],
+], [
+  ['Yesterday, I', 'ate', 'an apple.'],
+  ['Today, I', 'eat', 'an apple.'],
+  ['Tomorrow, I', 'will eat', 'an apple.'],
+], [
+  ['Yesterday, we', 'went', 'to the zoo.'],
+  ['Today, we', 'go', 'to the zoo.'],
+  ['Tomorrow, we', 'will go', 'to the zoo.'],
+], [
+  ['Yesterday, the cat', 'jumped', 'high.'],
+  ['Today, the cat', 'jumps', 'high.'],
+  ['Tomorrow, the cat', 'will jump', 'high.'],
+]], '어제, 오늘, 내일 문장의 빈칸에 알맞은 동사를 <b>끌어서</b> 놓아요.', '어제, 오늘, 내일 단어를 보고 다시 해 봐요.');
+
+makeTense($('#tq1'), [
+  ['Yesterday, I played ball.', 'past', 'Yesterday'],
+  ['I play ball every day.', 'present', 'every day'],
+  ['Tomorrow, I will play ball.', 'future', 'will'],
+  ['The cat jumped.', 'past', 'jumped'],
+  ['The dog runs fast.', 'present', 'runs'],
+  ['We will eat lunch.', 'future', 'will'],
+  ['She walked to school.', 'past', 'walked'],
+  ['He likes milk.', 'present', 'likes'],
+  ['They will sing a song.', 'future', 'will'],
+  ['I painted a picture.', 'past', 'painted'],
+], '문장을 읽고 과거, 현재, 미래 중에 골라요.');
+
+makeTense($('#tq2'), [
+  ['I ate an apple.', 'past', 'ate'],
+  ['The bird flew away.', 'past', 'flew'],
+  ['She sees a rainbow.', 'present', 'sees'],
+  ['They are going to swim tomorrow.', 'future', 'going to'],
+  ['We went to the zoo.', 'past', 'went'],
+  ['My dad makes pancakes on Sundays.', 'present', 'makes'],
+  ['I am going to visit Grandma.', 'future', 'going to'],
+  ['He made a big cake.', 'past', 'made'],
+  ['The kids will not be late.', 'future', 'will not'],
+  ['The sun shines every morning.', 'present', 'shines'],
+  ['I did not see the moon last night.', 'past', 'did not'],
+  ['We saw a big whale.', 'past', 'saw'],
+], '시간 말이 없거나 모양이 바뀌는 동사를 잘 봐요.');
+</script>
+</body>
+</html>

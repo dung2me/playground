@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammar in Hensie</title>
+<style>
+:root { --bg: #fff1e3; --ink: #26303b; --card: #ffffff; --line: #f0cfae; --c1: #2f6fe4; --c2: #e8731a; --c3: #7b4bb7; --font: "Jua", "Segoe UI", "Noto Sans KR", "Malgun Gothic", sans-serif; }
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 20px; line-height: 1.4; }
+@font-face { font-family: "Jua"; src: url("../Jua-Regular.ttf"); }
+main { max-width: 760px; margin: 0 auto; padding: 20px 20px 60px; }
+a.back { display: inline-block; padding: 8px 18px; border: 2px solid var(--ink); border-radius: 999px; color: var(--ink); text-decoration: none; background: var(--card); }
+h1 { font-size: clamp(32px, 8vw, 46px); margin: 18px 0 4px; }
+p { margin: 4px 0 16px; }
+.pick { display: block; padding: 20px; margin-top: 14px; border: 3px solid var(--k); border-radius: 22px; background: var(--card); color: var(--ink); text-decoration: none; transition: transform .15s; }
+.pick:hover { transform: translateY(-2px); }
+.pick:focus-visible, a.back:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+.pick b { display: block; font-size: 28px; color: var(--k); }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html">&#9664; 놀이터</a>
+  <h1>Grammar in Hensie</h1>
+  <p>영어 문장을 만드는 규칙을 놀면서 연습해요. 끝까지 맞히면 별이 나와요!</p>
+  <a class="pick" style="--k:var(--c1)" href="verbs.html"><b>1. 하나일 때, 여럿일 때</b>The cat runs. / The cats run.</a>
+  <a class="pick" style="--k:var(--c2)" href="pronouns.html"><b>2. 대명사</b>I, he, she, they / me, him, her, them</a>
+  <a class="pick" style="--k:var(--c3)" href="tenses.html"><b>3. Past, Present, or Future?</b>played / play / will play</a>
+</main>
+</body>
+</html>
