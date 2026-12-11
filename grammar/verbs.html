@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grammar in Hensie 1: 하나일 때, 여럿일 때</title>
+<title>Grammar in Hensie 1: Singular or Plural?</title>
 <style>
 /* Hallmark · genre: modern-minimal · theme: custom */
 :root {
@@ -126,7 +126,7 @@ button:focus-visible, .slot:focus-visible { outline: 4px solid var(--color-ink);
   .sentence .tail, .choice, .btn { transition: none; }
 }
 
-/* ---- 대명사 ---- */
+/* ---- pronoun ---- */
 .pp { display: grid; grid-template-columns: 1fr 40px 1fr; align-items: center; text-align: center; font-size: 30px; padding: 4px 0; }
 .pp-head { font-size: 17px; color: var(--color-sub); }
 .pp b { background: var(--color-white); border-radius: 12px; padding: 2px 8px; }
@@ -149,24 +149,24 @@ a.navlink { text-decoration: none; display: inline-block; margin-top: 8px; }
 
 <main>
   <a class="btn alt navlink" href="index.html">&#9664; Grammar in Hensie</a>
-  <h1>하나일 때, 여럿일 때</h1>
-  <p class="sub">영어 동사 연습: 친구가 <span class="one">하나</span>면 동사에 s, <span class="many">여럿</span>이면 명사에 s.</p>
+  <h1>Singular or Plural?</h1>
+  <p class="sub">영어 verb 연습: 친구가 <span class="one">하나</span>면 verb에 s, <span class="many">여럿</span>이면 noun에 s.</p>
   <div class="row" style="margin-top:12px"><button class="btn alt" id="hear-all" type="button">소리 듣기 켜짐</button></div>
 
   <h2>1. 규칙 카드</h2>
   <div class="rules">
     <div class="rule one">
-      <h3 class="one">하나 (singular)</h3>
+      <h3 class="one">Singular 하나</h3>
       <div class="faces" id="r1"></div>
       <div class="big">The friend jump<span class="s-one">s</span>.</div>
-      <p>친구가 <b>한 명</b>이면 동사 끝에 <b>s</b>가 붙어요.</p>
+      <p>친구가 <b>한 명</b>이면 verb 끝에 <b>s</b>가 붙어요.</p>
       <button class="btn" type="button" data-say="The friend jumps.">듣기</button>
     </div>
     <div class="rule many">
-      <h3 class="many">여럿 (plural)</h3>
+      <h3 class="many">Plural 여럿</h3>
       <div class="faces" id="r2"></div>
       <div class="big">The friend<span class="s-many">s</span> jump.</div>
-      <p>친구가 <b>두 명 이상</b>이면 s는 친구 쪽에 붙고, 동사의 s는 없어져요.</p>
+      <p>친구가 <b>두 명 이상</b>이면 s는 친구 쪽에 붙고, verb의 s는 없어져요.</p>
       <button class="btn" type="button" data-say="The friends jump.">듣기</button>
     </div>
   </div>
@@ -237,7 +237,7 @@ function setMode(m) {
   document.querySelectorAll('#stage-faces svg').forEach(s => s.classList.add('hop'));
   $('#stage-note').innerHTML = m === 'one'
     ? '친구가 <span class="one">한 명</span>이에요. 그래서 <span class="one">jump + s</span>'
-    : '친구가 <span class="many">세 명</span>이에요. 그래서 <span class="many">friend + s</span>, 동사는 그대로 <span class="many">jump</span>';
+    : '친구가 <span class="many">세 명</span>이에요. 그래서 <span class="many">friend + s</span>, verb는 그대로 <span class="many">jump</span>';
 }
 const stageText = () => mode === 'one' ? 'The friend jumps.' : 'The friends jump.';
 function stopAuto() { clearInterval(timer); $('#auto-note').textContent = ''; }
@@ -274,7 +274,7 @@ function makeQuiz(root, QS, intro) {
       qi++; setTimeout(() => qi < QS.length ? show() : finish(), 1800);
     } else {
       missed = true; btn.classList.add('bad'); btn.disabled = true;
-      m.className = 'msg bad'; m.textContent = '친구가 몇 명인지, 동사 앞인지 뒤인지 다시 봐요.';
+      m.className = 'msg bad'; m.textContent = '친구가 몇 명인지, verb 앞인지 뒤인지 다시 봐요.';
     }
   }
   function finish() {

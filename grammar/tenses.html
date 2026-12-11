@@ -132,7 +132,7 @@ button:focus-visible, .slot:focus-visible { outline: 4px solid var(--color-ink);
   .sentence .tail, .choice, .btn { transition: none; }
 }
 
-/* ---- 대명사 ---- */
+/* ---- pronoun ---- */
 .pp { display: grid; grid-template-columns: 1fr 40px 1fr; align-items: center; text-align: center; font-size: 30px; padding: 4px 0; }
 .pp-head { font-size: 17px; color: var(--color-sub); }
 .pp b { background: var(--color-white); border-radius: 12px; padding: 2px 8px; }
@@ -197,21 +197,21 @@ a.navlink { text-decoration: none; display: inline-block; margin-top: 8px; }
       <h3 class="past">Past 과거</h3>
       <p>이미 끝난 일. <b>어제</b>, 지난번</p>
       <div class="big">Yesterday, I play<span class="tv-past">ed</span> ball.</div>
-      <p>동사 끝에 <b>ed</b>. 모양이 바뀌는 것도 있어요: ate, went, saw</p>
+      <p>verb 끝에 <b>ed</b>. 모양이 바뀌는 것도 있어요: ate, went, saw</p>
       <button class="btn" type="button" data-say="Yesterday, I played ball.">듣기</button>
     </div>
     <div class="rule present">
       <h3 class="present">Present 현재</h3>
       <p>지금, 매일 하는 일. <b>오늘</b></p>
       <div class="big">Today, I play ball.</div>
-      <p>동사 그대로. 하나(he, she, it)면 <b>s</b>: plays</p>
+      <p>verb 그대로. 하나(he, she, it)면 <b>s</b>: plays</p>
       <button class="btn" type="button" data-say="Today, I play ball.">듣기</button>
     </div>
     <div class="rule future">
       <h3 class="future">Future 미래</h3>
       <p>앞으로 할 일. <b>내일</b></p>
       <div class="big">Tomorrow, I <span class="tv-future">will</span> play ball.</div>
-      <p><b>will</b> + 동사 그대로 (will plays는 안 돼요)</p>
+      <p><b>will</b> + verb 그대로 (will plays는 안 돼요)</p>
       <button class="btn" type="button" data-say="Tomorrow, I will play ball.">듣기</button>
     </div>
   </div>
@@ -244,7 +244,7 @@ a.navlink { text-decoration: none; display: inline-block; margin-top: 8px; }
   <div class="card" id="tq1"></div>
 
   <h2>5. 심화 문장: 과거, 현재, 미래? (12문제)</h2>
-  <p class="sub">시간을 알려 주는 말이 없거나, 모양이 바뀌는 동사도 나와요.</p>
+  <p class="sub">시간을 알려 주는 말이 없거나, 모양이 바뀌는 verb도 나와요.</p>
   <div class="card" id="tq2"></div>
 </main>
 <div id="stars" aria-hidden="true"></div>
@@ -357,9 +357,9 @@ const TV = {
   go: { t: ['Yesterday,', 'Today,', 'Tomorrow,'], pre: 'we', v: ['went', 'go', 'will go'], post: 'to the zoo.' },
 };
 const TNOTE = [
-  '<b>끝난 일</b>이에요. 동사 끝에 <b>ed</b>, 또는 ate, went처럼 모양이 바뀌어요.',
-  '<b>지금, 매일</b> 하는 일이에요. 동사 그대로, 하나면 s.',
-  '<b>앞으로</b> 할 일이에요. <b>will</b> + 동사 그대로.',
+  '<b>끝난 일</b>이에요. verb 끝에 <b>ed</b>, 또는 ate, went처럼 모양이 바뀌어요.',
+  '<b>지금, 매일</b> 하는 일이에요. verb 그대로, 하나면 s.',
+  '<b>앞으로</b> 할 일이에요. <b>will</b> + verb 그대로.',
 ];
 let tv = 'play', ti = 0, tauto = true, ttimer;
 function showT(i) {
@@ -404,7 +404,7 @@ function makeTense(root, items, intro) {
       say(sent); qi++; setTimeout(() => qi < items.length ? show() : finish(), 2600);
     } else {
       missed = true; btn.classList.add('bad'); btn.disabled = true;
-      m.className = 'msg bad'; m.textContent = '시간을 알려 주는 말과 동사 모양을 찾아봐요.';
+      m.className = 'msg bad'; m.textContent = '시간을 알려 주는 말과 verb 모양을 찾아봐요.';
     }
   }
   function finish() {
@@ -433,7 +433,7 @@ makeDnd($('#dnd3'), [[
   ['Yesterday, the cat', 'jumped', 'high.'],
   ['Today, the cat', 'jumps', 'high.'],
   ['Tomorrow, the cat', 'will jump', 'high.'],
-]], '어제, 오늘, 내일 문장의 빈칸에 알맞은 동사를 <b>끌어서</b> 놓아요.', '어제, 오늘, 내일 단어를 보고 다시 해 봐요.');
+]], '어제, 오늘, 내일 문장의 빈칸에 알맞은 verb를 <b>끌어서</b> 놓아요.', '어제, 오늘, 내일 단어를 보고 다시 해 봐요.');
 
 makeTense($('#tq1'), [
   ['Yesterday, I played ball.', 'past', 'Yesterday'],
@@ -461,7 +461,7 @@ makeTense($('#tq2'), [
   ['The sun shines every morning.', 'present', 'shines'],
   ['I did not see the moon last night.', 'past', 'did not'],
   ['We saw a big whale.', 'past', 'saw'],
-], '시간 말이 없거나 모양이 바뀌는 동사를 잘 봐요.');
+], '시간 말이 없거나 모양이 바뀌는 verb를 잘 봐요.');
 </script>
 </body>
 </html>
