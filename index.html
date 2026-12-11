@@ -8,11 +8,11 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/playground/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="어린이 놀이터">
+<meta name="apple-mobile-web-app-title" content="현재 놀이터">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#46a02f">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>어린이 놀이터</title>
+<title>현재 놀이터</title>
 <style>
 @font-face{font-family:'Jua';src:url('Jua-Regular.ttf') format('truetype');font-display:block}
 :root{
@@ -63,7 +63,7 @@ body{margin:0;min-height:100vh;color:var(--text);font-family:'Jua','Malgun Gothi
 .map{display:grid;gap:8px;max-width:980px;margin:0 auto;padding:10px 16px 8px}
 @media(min-width:700px){.map{grid-template-columns:1fr 1fr;column-gap:28px;row-gap:20px}}
 @media(min-width:1100px) and (orientation:landscape){
-  .map{grid-template-columns:repeat(5,1fr);max-width:1560px;column-gap:16px;padding-top:6px}
+  .map{grid-template-columns:repeat(6,1fr);max-width:1560px;column-gap:16px;padding-top:6px}
   .sign{font-size:22px;padding:6px 14px 7px}
   .desc{font-size:15px}
 }
@@ -314,6 +314,30 @@ try{ if(sessionStorage.getItem('introDone')||matchMedia('(prefers-reduced-motion
     <span class="sign">문자조각 놀이터</span>
     <p class="desc">조각 두 개를 붙이면 새 낱말이 돼요</p>
     <span class="count">중국어 단어 10개</span>
+  </a>
+
+  <a class="island" style="--i:5;--c:#e8731a;--cd:#a8510d;--bg:#fff1e3" href="grammar/index.html" aria-label="Grammar in Hensie, 영어 문법 연습 3가지">
+    <svg class="scene3d" viewBox="0 0 320 210" aria-hidden="true">
+      <defs>
+        <radialGradient id="gMatPeach" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff3e6"/><stop offset="1" stop-color="#ffd2a8"/></radialGradient>
+      </defs>
+      <ellipse cx="160" cy="178" rx="152" ry="27" fill="url(#gMatPeach)"/>
+      <ellipse cx="160" cy="176" rx="96" ry="9" fill="#5a2a08" opacity=".2" filter="url(#fSoft)"/>
+      <g class="snapA">
+        <rect x="52" y="70" width="108" height="100" rx="18" fill="#e2b955"/>
+        <rect x="52" y="62" width="108" height="98" rx="18" fill="url(#gBlockY)"/>
+        <text x="106" y="125" text-anchor="middle" font-size="44" font-weight="700" fill="#173352" font-family="'Segoe UI',Arial,sans-serif">She</text>
+      </g>
+      <g class="snapB">
+        <rect x="160" y="70" width="108" height="100" rx="18" fill="#8fb7e3"/>
+        <rect x="160" y="62" width="108" height="98" rx="18" fill="url(#gBlockB)"/>
+        <text x="214" y="125" text-anchor="middle" font-size="44" font-weight="700" fill="#173352" font-family="'Segoe UI',Arial,sans-serif">runs</text>
+      </g>
+      <path class="spark" d="M160 22l5 11 12 2-9 8 2 12-10-6-10 6 2-12-9-8 12-2z" fill="url(#gBallY)"/>
+    </svg>
+    <span class="sign">Grammar in Hensie</span>
+    <p class="desc">하나일까 여럿일까? 어제일까 내일일까?</p>
+    <span class="count">연습 3가지</span>
   </a>
 
 </main>
