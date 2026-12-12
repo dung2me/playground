@@ -159,6 +159,8 @@ a.navlink { text-decoration: none; display: inline-block; margin-top: 8px; }
 .slots .slot { min-width: 110px; font-size: clamp(24px, 5vw, 32px); font-weight: 800; }
 a.navlink { text-decoration: none; display: inline-block; margin-top: 8px; }
 @media (prefers-reduced-motion: reduce) { .bub .aw.echo { animation: none; } .bub { transition: none; } }
+#hs-toast { position: fixed; left: 50%; bottom: 8%; transform: translateX(-50%); z-index: 90; background: var(--color-ink); color: var(--color-white); border-radius: 999px; padding: 10px 24px; font-weight: 800; font-size: 20px; text-align: center; display: none; max-width: 92vw; }
+#hs-toast.on { display: block; }
 </style>
 </head>
 <body>
@@ -208,6 +210,28 @@ a.navlink { text-decoration: none; display: inline-block; margin-top: 8px; }
 </main>
 <div id="stars" aria-hidden="true"></div>
 <script>
+
+/* ---- 별 쌓기: 연습을 끝내면 별이 기기에 저장되고, 별 달력 페이지가 읽어요 ---- */
+const HS_KEY = 'hensieStars';
+const hsFmt = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function hsToast(t) {
+  let e = document.getElementById('hs-toast');
+  if (!e) { e = document.createElement('div'); e.id = 'hs-toast'; e.setAttribute('role', 'status'); document.body.appendChild(e); }
+  e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 3800);
+}
+function earnStar(game, unit) {
+  let all = {}; try { all = JSON.parse(localStorage.getItem(HS_KEY) || '{}'); } catch (e) { all = {}; }
+  const now = new Date(), k = hsFmt(now), list = all[k] = all[k] || [];
+  if (list.some(x => x.u === unit)) { hsToast('You already got this star today'); return false; } // 같은 연습은 하루에 별 1개
+  const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+  const week = Array.from({ length: 7 }, (_, i) => hsFmt(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i)));
+  const wasFull = week.every(x => (all[x] || []).length > 0);
+  list.push({ u: unit, g: game });
+  try { localStorage.setItem(HS_KEY, JSON.stringify(all)); } catch (e) { return false; }
+  const full = week.every(x => (all[x] || []).length > 0);
+  hsToast(!wasFull && full ? '+1 Star! A star every day this week. Big star waiting in Star Calendar!' : '+1 Star! See it in Star Calendar');
+  return true;
+}
 const $ = s => document.querySelector(s);
 const faces = n => Array.from({ length: n }, () => '<svg viewBox="0 0 60 60"><use href="#face"/></svg>').join('');
 let hearing = true;
@@ -236,7 +260,7 @@ function starBurst(n) {
 
 /* ---- 두 개 중에 고르기 (공용) ---- */
 // [친구 수, 앞, 정답, 오답, 뒤]
-function makeQuiz(root, QS, intro) {
+function makeQuiz(root, QS, intro, onDone) {
   root.innerHTML = `<div class="quiz-top"><div>${intro}</div><div class="progress"></div></div><div class="faces q-faces" style="justify-content:center; margin-top:14px"></div><div class="qsent"></div><div class="choices"></div><div class="msg" aria-live="polite"></div><div class="result" hidden></div>`;
   const q$ = s => root.querySelector(s);
   const parts = ['.q-faces', '.qsent', '.choices', '.msg'];
@@ -270,6 +294,7 @@ function makeQuiz(root, QS, intro) {
     r.innerHTML = `<div class="score">${firstTry} / ${QS.length}</div><p>한 번에 맞힌 개수예요. 끝까지 해냈어요!</p><button class="btn" type="button">다시 하기</button>`;
     r.querySelector('button').onclick = () => { qi = 0; firstTry = 0; r.hidden = true; parts.forEach(s => q$(s).hidden = false); show(); };
     starBurst(firstTry === QS.length ? 24 : 10);
+    if (onDone) onDone();
   }
   show();
 }
@@ -358,7 +383,7 @@ function makeBuild(root, items, intro) {
       if (filled === it.a.length) {
         say(it.a.join(' '));
         if (idx < items.length - 1) { m.textContent = '문장을 만들었어요!'; starBurst(6); setTimeout(() => { idx++; build(); }, 1800); }
-        else { m.textContent = '모두 만들었어요! 별이 나와요!'; starBurst(36); }
+        else { m.textContent = '모두 만들었어요! 별이 나와요!'; starBurst(36); earnStar('short', 'short:build'); }
       }
     } else {
       slot.classList.add('no'); setTimeout(() => slot.classList.remove('no'), 450);
@@ -379,7 +404,7 @@ makeQuiz($('#quiz1'), [
   [0, 'Can you fly? No, I', "can't", "don't", '.'],
   [0, 'Does he have a ball? No, he', "doesn't", "isn't", '.'],
   [0, 'Are you sad? No, I\'m', 'not', "don't", '.'],
-], '질문의 첫 단어를 보고 알맞은 대답을 골라요.');
+], '질문의 첫 단어를 보고 알맞은 대답을 골라요.', () => earnStar('short', 'short:quiz'));
 $('#quiz1 .q-faces').style.display = 'none';
 
 makeBuild($('#build1'), [

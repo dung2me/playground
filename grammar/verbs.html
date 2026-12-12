@@ -139,6 +139,8 @@ button:focus-visible, .slot:focus-visible { outline: 4px solid var(--color-ink);
 @keyframes pop2 { 0% { transform: scale(.4); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .psent .np.pro { animation: none; } }
 a.navlink { text-decoration: none; display: inline-block; margin-top: 8px; }
+#hs-toast { position: fixed; left: 50%; bottom: 8%; transform: translateX(-50%); z-index: 90; background: var(--color-ink); color: var(--color-white); border-radius: 999px; padding: 10px 24px; font-weight: 800; font-size: 20px; text-align: center; display: none; max-width: 92vw; }
+#hs-toast.on { display: block; }
 </style>
 </head>
 <body>
@@ -203,6 +205,28 @@ a.navlink { text-decoration: none; display: inline-block; margin-top: 8px; }
 <div id="stars" aria-hidden="true"></div>
 
 <script>
+
+/* ---- 별 쌓기: 연습을 끝내면 별이 기기에 저장되고, 별 달력 페이지가 읽어요 ---- */
+const HS_KEY = 'hensieStars';
+const hsFmt = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function hsToast(t) {
+  let e = document.getElementById('hs-toast');
+  if (!e) { e = document.createElement('div'); e.id = 'hs-toast'; e.setAttribute('role', 'status'); document.body.appendChild(e); }
+  e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 3800);
+}
+function earnStar(game, unit) {
+  let all = {}; try { all = JSON.parse(localStorage.getItem(HS_KEY) || '{}'); } catch (e) { all = {}; }
+  const now = new Date(), k = hsFmt(now), list = all[k] = all[k] || [];
+  if (list.some(x => x.u === unit)) { hsToast('You already got this star today'); return false; } // 같은 연습은 하루에 별 1개
+  const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+  const week = Array.from({ length: 7 }, (_, i) => hsFmt(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i)));
+  const wasFull = week.every(x => (all[x] || []).length > 0);
+  list.push({ u: unit, g: game });
+  try { localStorage.setItem(HS_KEY, JSON.stringify(all)); } catch (e) { return false; }
+  const full = week.every(x => (all[x] || []).length > 0);
+  hsToast(!wasFull && full ? '+1 Star! A star every day this week. Big star waiting in Star Calendar!' : '+1 Star! See it in Star Calendar');
+  return true;
+}
 const $ = s => document.querySelector(s);
 const faces = n => Array.from({ length: n }, () => '<svg viewBox="0 0 60 60"><use href="#face"/></svg>').join('');
 let hearing = true;
@@ -249,7 +273,7 @@ timer = setInterval(() => setMode(mode === 'one' ? 'many' : 'one'), 3500);
 
 /* ---- 두 개 중에 고르기 (공용) ---- */
 // [친구 수, 앞, 정답, 오답, 뒤]
-function makeQuiz(root, QS, intro) {
+function makeQuiz(root, QS, intro, onDone) {
   root.innerHTML = `<div class="quiz-top"><div>${intro}</div><div class="progress"></div></div><div class="faces q-faces" style="justify-content:center; margin-top:14px"></div><div class="qsent"></div><div class="choices"></div><div class="msg" aria-live="polite"></div><div class="result" hidden></div>`;
   const q$ = s => root.querySelector(s);
   const parts = ['.q-faces', '.qsent', '.choices', '.msg'];
@@ -283,13 +307,14 @@ function makeQuiz(root, QS, intro) {
     r.innerHTML = `<div class="score">${firstTry} / ${QS.length}</div><p>한 번에 맞힌 개수예요. 끝까지 해냈어요!</p><button class="btn" type="button">다시 하기</button>`;
     r.querySelector('button').onclick = () => { qi = 0; firstTry = 0; r.hidden = true; parts.forEach(s => q$(s).hidden = false); show(); };
     starBurst(firstTry === QS.length ? 24 : 10);
+    if (onDone) onDone();
   }
   show();
 }
 
 /* ---- 끌어다 놓기 (공용) ---- */
 // DS: [앞, 정답, 뒤]
-function makeDnd(root, rounds, intro, wrongMsg) {
+function makeDnd(root, rounds, intro, wrongMsg, onRound) {
   const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
   const d$ = s => root.querySelector(s), all = s => root.querySelectorAll(s);
   let sel = null, dragged = false, okCount = 0, round = 0, DS = rounds[0];
@@ -345,6 +370,7 @@ function makeDnd(root, rounds, intro, wrongMsg) {
       m.className = 'msg good'; m.textContent = '맞았어요!';
       say(slot.parentElement.textContent.replace(/^\d+/, '').replace(/\s+/g, ' ').trim());
       if (okCount === DS.length) {
+        if (onRound) onRound(round);
         if (round < rounds.length - 1) {
           m.textContent = '이 판을 다 맞혔어요! 다음 판으로 가요.'; starBurst(14);
           const nb = document.createElement('button'); nb.className = 'btn'; nb.type = 'button'; nb.textContent = '다음 판';
@@ -380,7 +406,7 @@ makeQuiz($('#quiz1'), [
   [1, 'The teacher', 'draws', 'draw', 'a star.'],
   [3, 'The girls', 'sing', 'sings', 'a song.'],
   [1, 'My dog', 'has', 'have', 'a red ball.'],
-], '친구는 몇 명일까? 세어 보고 골라요.');
+], '친구는 몇 명일까? 세어 보고 골라요.', () => earnStar('verbs', 'verbs:quiz'));
 
 makeDnd($('#dnd1'), [[
   ['The baby', 'is', 'sleepy.'],
@@ -400,7 +426,7 @@ makeDnd($('#dnd1'), [[
   ['The sun', 'is', 'hot.'],
   ['The ducks', 'swim', 'every morning.'],
   ['The flowers', 'are', 'red.'],
-]], '아래 단어를 <b>꾹 눌러 끌어서</b> 빈칸에 놓아요. (끌기 어려우면 단어를 한 번 누르고, 빈칸을 한 번 눌러도 돼요.)', '친구가 하나인지 여럿인지 보고 다시 해 봐요.');
+]], '아래 단어를 <b>꾹 눌러 끌어서</b> 빈칸에 놓아요. (끌기 어려우면 단어를 한 번 누르고, 빈칸을 한 번 눌러도 돼요.)', '친구가 하나인지 여럿인지 보고 다시 해 봐요.', i => earnStar('verbs', 'verbs:dnd' + (i + 1)));
 
 </script>
 </body>
