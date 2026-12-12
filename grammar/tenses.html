@@ -177,6 +177,8 @@ button:focus-visible, .slot:focus-visible { outline: 4px solid var(--color-ink);
 mark.clue { background: var(--color-star); color: var(--color-ink); border-radius: 8px; padding: 0 6px; }
 @media (prefers-reduced-motion: reduce) { .tv { animation: none; } .tl-face { transition: none; } }
 a.navlink { text-decoration: none; display: inline-block; margin-top: 8px; }
+#hs-toast { position: fixed; left: 50%; bottom: 8%; transform: translateX(-50%); z-index: 90; background: var(--color-ink); color: var(--color-white); border-radius: 999px; padding: 10px 24px; font-weight: 800; font-size: 20px; text-align: center; display: none; max-width: 92vw; }
+#hs-toast.on { display: block; }
 </style>
 </head>
 <body>
@@ -250,6 +252,28 @@ a.navlink { text-decoration: none; display: inline-block; margin-top: 8px; }
 <div id="stars" aria-hidden="true"></div>
 
 <script>
+
+/* ---- 별 쌓기: 연습을 끝내면 별이 기기에 저장되고, 별 달력 페이지가 읽어요 ---- */
+const HS_KEY = 'hensieStars';
+const hsFmt = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function hsToast(t) {
+  let e = document.getElementById('hs-toast');
+  if (!e) { e = document.createElement('div'); e.id = 'hs-toast'; e.setAttribute('role', 'status'); document.body.appendChild(e); }
+  e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 3800);
+}
+function earnStar(game, unit) {
+  let all = {}; try { all = JSON.parse(localStorage.getItem(HS_KEY) || '{}'); } catch (e) { all = {}; }
+  const now = new Date(), k = hsFmt(now), list = all[k] = all[k] || [];
+  if (list.some(x => x.u === unit)) { hsToast('You already got this star today'); return false; } // 같은 연습은 하루에 별 1개
+  const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+  const week = Array.from({ length: 7 }, (_, i) => hsFmt(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i)));
+  const wasFull = week.every(x => (all[x] || []).length > 0);
+  list.push({ u: unit, g: game });
+  try { localStorage.setItem(HS_KEY, JSON.stringify(all)); } catch (e) { return false; }
+  const full = week.every(x => (all[x] || []).length > 0);
+  hsToast(!wasFull && full ? '+1 Star! A star every day this week. Big star waiting in Star Calendar!' : '+1 Star! See it in Star Calendar');
+  return true;
+}
 const $ = s => document.querySelector(s);
 const faces = n => Array.from({ length: n }, () => '<svg viewBox="0 0 60 60"><use href="#face"/></svg>').join('');
 let hearing = true;
@@ -277,7 +301,7 @@ function starBurst(n) {
 
 /* ---- 끌어다 놓기 (공용) ---- */
 // DS: [앞, 정답, 뒤]
-function makeDnd(root, rounds, intro, wrongMsg) {
+function makeDnd(root, rounds, intro, wrongMsg, onRound) {
   const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
   const d$ = s => root.querySelector(s), all = s => root.querySelectorAll(s);
   let sel = null, dragged = false, okCount = 0, round = 0, DS = rounds[0];
@@ -333,6 +357,7 @@ function makeDnd(root, rounds, intro, wrongMsg) {
       m.className = 'msg good'; m.textContent = '맞았어요!';
       say(slot.parentElement.textContent.replace(/^\d+/, '').replace(/\s+/g, ' ').trim());
       if (okCount === DS.length) {
+        if (onRound) onRound(round);
         if (round < rounds.length - 1) {
           m.textContent = '이 판을 다 맞혔어요! 다음 판으로 가요.'; starBurst(14);
           const nb = document.createElement('button'); nb.className = 'btn'; nb.type = 'button'; nb.textContent = '다음 판';
@@ -382,7 +407,7 @@ ttimer = setInterval(() => showT((ti + 1) % 3), 3500);
 /* ---- 시제 고르기 (공용) ---- */
 // items: [문장, 정답(past|present|future), 힌트 말]
 const TLAB = { past: ['Past', '과거'], present: ['Present', '현재'], future: ['Future', '미래'] };
-function makeTense(root, items, intro) {
+function makeTense(root, items, intro, onDone) {
   root.innerHTML = `<div class="quiz-top"><div>${intro}</div><div class="progress"></div></div><div class="qsent tsent"></div><div class="choices three">${TK.map(k => `<button class="choice t-${k}" type="button" data-k="${k}">${TLAB[k][0]}<small>${TLAB[k][1]}</small></button>`).join('')}</div><div class="msg" aria-live="polite"></div><div class="result" hidden></div>`;
   const q$ = s => root.querySelector(s), parts = ['.qsent', '.choices', '.msg'];
   let qi = 0, firstTry = 0, missed = false, locked = false;
@@ -413,6 +438,7 @@ function makeTense(root, items, intro) {
     r.innerHTML = `<div class="score">${firstTry} / ${items.length}</div><p>한 번에 맞힌 개수예요. 끝까지 해냈어요!</p><button class="btn" type="button">다시 하기</button>`;
     r.querySelector('button').onclick = () => { qi = 0; firstTry = 0; r.hidden = true; parts.forEach(s => q$(s).hidden = false); show(); };
     starBurst(firstTry === items.length ? 30 : 16);
+    if (onDone) onDone();
   }
   show();
 }
@@ -433,7 +459,7 @@ makeDnd($('#dnd3'), [[
   ['Yesterday, the cat', 'jumped', 'high.'],
   ['Today, the cat', 'jumps', 'high.'],
   ['Tomorrow, the cat', 'will jump', 'high.'],
-]], '어제, 오늘, 내일 문장의 빈칸에 알맞은 verb를 <b>끌어서</b> 놓아요.', '어제, 오늘, 내일 단어를 보고 다시 해 봐요.');
+]], '어제, 오늘, 내일 문장의 빈칸에 알맞은 verb를 <b>끌어서</b> 놓아요.', '어제, 오늘, 내일 단어를 보고 다시 해 봐요.', i => earnStar('tenses', 'tenses:dnd' + (i + 1)));
 
 makeTense($('#tq1'), [
   ['Yesterday, I played ball.', 'past', 'Yesterday'],
@@ -446,7 +472,7 @@ makeTense($('#tq1'), [
   ['He likes milk.', 'present', 'likes'],
   ['They will sing a song.', 'future', 'will'],
   ['I painted a picture.', 'past', 'painted'],
-], '문장을 읽고 과거, 현재, 미래 중에 골라요.');
+], '문장을 읽고 과거, 현재, 미래 중에 골라요.', () => earnStar('tenses', 'tenses:basic'));
 
 makeTense($('#tq2'), [
   ['I ate an apple.', 'past', 'ate'],
@@ -461,7 +487,7 @@ makeTense($('#tq2'), [
   ['The sun shines every morning.', 'present', 'shines'],
   ['I did not see the moon last night.', 'past', 'did not'],
   ['We saw a big whale.', 'past', 'saw'],
-], '시간 말이 없거나 모양이 바뀌는 verb를 잘 봐요.');
+], '시간 말이 없거나 모양이 바뀌는 verb를 잘 봐요.', () => earnStar('tenses', 'tenses:adv'));
 </script>
 </body>
 </html>
