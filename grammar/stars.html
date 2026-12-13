@@ -317,7 +317,7 @@ const UNITS = [
   ['caps:mix', 'Capitals: Mix It Up'],
 ];
 const UNIT = Object.fromEntries(UNITS);
-const unitColor = u => { const i = UNITS.findIndex(x => x[0] === u); if (i < 0 || i >= 30) return null; return `hsl(${38 + (i * 7) % 26} 100% ${50 + (i % 3) * 4}%)`; };
+const unitColor = u => { const i = UNITS.findIndex(x => x[0] === u); if (i < 0 || i >= 30) return null; return `hsl(${30 + (i % 10) * 3.4} 100% ${46 + Math.floor(i / 10) * 6}%)`; }; // 노랑~주황 10단계 x 밝기 3단계: 30가지가 모두 다름
 const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], DOWL = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const GOAL = 20;
