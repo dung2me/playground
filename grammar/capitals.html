@@ -57,7 +57,7 @@ span.sm { color: var(--color-small); font-weight: 800; }
 .rule .ex { font-size: 24px; font-weight: 700; background: var(--color-cap-soft); border-radius: 14px; padding: 8px 12px; }
 .rule.small .ex { background: var(--color-card); }
 .rule .row { margin-top: auto; padding-top: 6px; }
-.rule .btn { padding: 8px 18px; font-size: 18px; }
+.rule .btn { padding: 8px 18px; font-size: 18px; min-height: 48px; }
 
 /* ---- 2. 연습 ---- */
 .cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
@@ -238,8 +238,8 @@ const CATS = [
   { id: 'countries', name: 'Countries & Cities', ko: '나라와 도시',
     rule: 'Countries and cities start with a capital.', ruleKo: 'Korea, Seoul처럼 나라와 도시 이름은 큰 글자로 시작해요. country, city는 작게 써요.',
     ex: 'I live in Seoul, Korea.', hint: 'country, city는 작게. 나라와 도시 이름만 크게 써요.',
-    basic: [['I live in', 'Korea', '.'], ['My uncle lives in', 'Busan', '.'], ['Sushi is from', 'Japan', '.'], ['We flew to', 'America', '.'], ['The big clock is in', 'London', '.']],
-    adv: ['*busan is a city in *korea.', '*i want to visit *china.', '*london is in *england.', '*paris is a big city.', '*we went to *jeju *island.'] },
+    basic: [['I live in', 'Korea', '.'], ['My uncle lives in', 'Busan', '.'], ['Sushi is from', 'Japan', '.'], ['We flew to', 'America', '.'], ['My aunt lives in', 'London', '.']],
+    adv: ['*busan is a city in *korea.', '*i want to visit *china.', '*london is in *england.', '*paris is a big city.', '*we flew to *jeju.'] },
   { id: 'languages', name: 'Languages', ko: '언어와 나라 사람',
     rule: 'Languages, and words for people or things from a country, start with a capital.', ruleKo: 'Korean, English 같은 언어, 그리고 "그 나라의"라는 뜻의 말(Korean food)도 큰 글자로 시작해요.',
     ex: 'I speak Korean and English.', hint: 'food, word는 작게. 언어와 "그 나라의" 말(Korean)만 크게 써요.',
@@ -248,7 +248,7 @@ const CATS = [
   { id: 'places', name: 'Places & Buildings', ko: '장소와 건물 이름',
     rule: 'Names of special places and buildings start with a capital.', ruleKo: '이름이 붙은 건물, 공원, 학교, 강은 큰 글자로 시작해요. a tower, the park처럼 이름이 없으면 작게 써요.',
     ex: 'We went up Namsan Tower. It is a tall tower.', small: ['tower.'], hint: 'tower, park, school만 있으면 작게. 이름이 붙은 장소만 크게 써요.',
-    basic: [['We went up', 'Namsan Tower', '.'], ['I ride rides at', 'Lotte World', '.'], ['We took a train at', 'Seoul Station', '.'], ['We had a picnic by the', 'Han River', '.'], ['I go to', 'Sunny Kindergarten', '.']],
+    basic: [['We went up', 'Namsan Tower', '.'], ['I go on rides at', 'Lotte World', '.'], ['We took a train at', 'Seoul Station', '.'], ['We had a picnic by the', 'Han River', '.'], ['I go to', 'Sunny Kindergarten', '.']],
     adv: ['*we saw a tall tower. *it was *namsan *tower.', '*i go to *sunny *kindergarten.', '*the *eiffel *tower is in *paris.', '*my school is near *seoul *station.', '*we saw fish at *lotte *world *aquarium.'] },
   { id: 'titles', name: 'Mr., Mom & Dad', ko: '부르는 말',
     rule: 'Mr., Mrs., Ms. and Dr. with a name start with a capital. Mom and Dad are capitals when you use them as a name.', ruleKo: '이름 앞의 Mr. Kim, Dr. Lee는 큰 글자. 엄마를 이름처럼 부를 땐 Mom, my mom처럼 my 뒤에는 작게 써요.',
