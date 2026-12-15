@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grammar in Hensie: Star Calendar (example)</title>
+<title>Grammar Island: Star Calendar (example)</title>
 <style>
 /* Hallmark · genre: modern-minimal · theme: custom */
 :root {
@@ -234,13 +234,13 @@ a.navlink { text-decoration: none; display: inline-block; margin-top: 8px; }
 </svg>
 
 <main>
-  <a class="btn alt navlink" href="index.html">&#9664; Grammar in Hensie</a>
+  <a class="btn alt navlink" href="index.html">&#9664; Grammar Island</a>
   <h1>Star Calendar</h1>
   <p class="sub">Finish a practice and a star pops up. Collect them all!</p>
 
   <section class="card demo" aria-label="예시 조작" lang="ko">
     <h2>예시 조작</h2>
-    <p class="sub" style="font-size:17px">별은 Grammar in Hensie 연습을 끝낼 때 저절로 쌓입니다. 이 상자는 실제 놀이터에는 없습니다. "내 기록 보기"는 실제로 모은 별, 아래 예시 버튼은 큰 별과 별똥별을 미리 보는 용도입니다.</p>
+    <p class="sub" style="font-size:17px">별은 Grammar Island 연습을 끝낼 때 저절로 쌓입니다. 이 상자는 실제 놀이터에는 없습니다. "내 기록 보기"는 실제로 모은 별, 아래 예시 버튼은 큰 별과 별똥별을 미리 보는 용도입니다.</p>
     <div class="row">
       <button class="btn" type="button" id="real">내 기록 보기</button>
       <button class="btn alt" type="button" data-preset="week">예시 1. 일요일, 일주일 완성 직전</button>
@@ -477,7 +477,6 @@ function smoothNormals(g) {                       // 구의 이음매 자리 법
   n.needsUpdate = true;
 }
 function makeStar(opts = {}) {
-  const luma = opts.style === 'luma';
   try {
     const T = window.THREE; if (!T) throw new Error('no three');
     const probe = document.createElement('canvas');                // WebGL이 없는 기기는 three.js가 콘솔 오류를 남기기 전에 2D 별로 넘겨요
@@ -500,22 +499,10 @@ function makeStar(opts = {}) {
 
     // 통통한 별: 구를 다섯 방향으로 부풀리고 앞뒤로 눌러요
     const g = new T.SphereGeometry(1, 160, 110), p = g.attributes.position;
-    const lobe = th => Math.pow((Math.cos(5 * (th - Math.PI / 2)) + 1) / 2, luma ? 1.7 : 2.2);
-    if (luma) {
-    for (let i = 0; i < p.count; i++) {
-        const x = p.getX(i), y = p.getY(i), z = p.getZ(i), th = Math.atan2(y, x), rr = Math.hypot(x, y), wr = Math.pow(rr, 2.4), L = lobe(th) * wr, f = 1 + 0.38 * L;
-        let X = x * f * 1.2, Y = y * f * 1.2, Z = z * 0.96 * (1 - 0.32 * L) * 1.2;   // 통통한 몸, 짧고 둥근 뿔
-        const top = Math.pow(Math.max(0, Math.cos(th - Math.PI / 2)), 30) * Math.pow(rr, 6);  // 머리 꼭대기 뿔만
-        if (top > 0) { const k = top * 0.42; X += X * 0; Y += k; Z *= 1 - 0.55 * top; }
-        if (Y > 1.55) { const u = Y - 1.55; X += 0.9 * u * u; Y -= 0.25 * u * u; }      // 꼭대기 끝이 살짝 옆으로 말려요
-        p.setXYZ(i, X, Y, Z);
-      }
-  
-    } else {
-      for (let i = 0; i < p.count; i++) {                // 볼터치 별: 가운데(얼굴)는 둥글게, 가장자리만 뿔
-        const x = p.getX(i), y = p.getY(i), z = p.getZ(i), th = Math.atan2(y, x), rr = Math.hypot(x, y), wr = Math.pow(rr, 3), L = lobe(th) * wr, f = 1 + 0.58 * L;
-        p.setXYZ(i, x * f * 1.18, y * f * 1.18, z * 0.82 * (1 - 0.3 * L) * 1.18);
-      }
+    const lobe = th => Math.pow((Math.cos(5 * (th - Math.PI / 2)) + 1) / 2, 2.2);
+    for (let i = 0; i < p.count; i++) {                  // 볼터치 별: 가운데(얼굴)는 둥글게, 가장자리만 뿔
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i), th = Math.atan2(y, x), rr = Math.hypot(x, y), wr = Math.pow(rr, 3), L = lobe(th) * wr, f = 1 + 0.58 * L;
+      p.setXYZ(i, x * f * 1.18, y * f * 1.18, z * 0.82 * (1 - 0.3 * L) * 1.18);
     }
     // 팔(위 양옆 뿔)과 다리(아래 두 뿔)를 접었다 펴는 모양 4개
     const lobes = [[162, -42], [18, 42], [234, -32], [306, 32]];
@@ -546,13 +533,7 @@ function makeStar(opts = {}) {
     const shine = new T.MeshBasicMaterial({ color: 0xffffff });
     const eyes = new T.Group(); spin.add(eyes);
     let limbs = null;
-    if (luma) {
-    [-0.3, 0.3].forEach(x => {
-      const pt = onFace(x, 0.06), e = new T.Mesh(new T.SphereGeometry(1, 32, 24), eyeMat);
-      e.scale.set(0.15, 0.29, 0.08); e.position.copy(pt).add(new T.Vector3(0, 0, -0.02)); e.lookAt(e.position.clone().add(new T.Vector3(x * 0.6, 0.15, 1))); eyes.add(e);
-      const h = new T.Mesh(new T.SphereGeometry(1, 16, 12), shine); h.scale.set(0.035, 0.055, 0.02); h.position.copy(pt).add(new T.Vector3(-0.025, 0.14, 0.06)); eyes.add(h);
-    });
-    } else {
+    {
       [-0.27, 0.27].forEach(x => {
         const pt = onFace(x, 0.12), e = new T.Mesh(new T.SphereGeometry(1, 32, 24), eyeMat);
         e.scale.set(0.12, 0.21, 0.07); e.position.copy(pt).add(new T.Vector3(0, 0, -0.012)); eyes.add(e);
