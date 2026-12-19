@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammar Island 12: Stretch a Sentence</title>
+<style>
+/* Hallmark · genre: modern-minimal · theme: custom */
+:root {
+  --color-bg: #fffaf0;
+  --color-card: #ffffff;
+  --color-ink: #26303b;
+  --color-sub: #5b6672;
+  --color-line: #e6dcc8;
+  --color-good: #1f9d55;
+  --color-good-soft: #dcf5e6;
+  --color-bad: #d6453d;
+  --color-star: #ffc81e;
+  --color-white: #ffffff;
+  --color-paper: #f3efe4;
+  --color-shadow: rgba(38, 48, 59, .3);
+  --color-what: #2f6fe4;  --color-what-soft: #e3edff;
+  --color-with: #c2185b;  --color-with-soft: #fde4ee;
+  --color-where: #0e7a8a; --color-where-soft: #dcf3f6;
+  --color-when: #c4560a;  --color-when-soft: #ffeadb;
+  --color-why: #8a5a2b;   --color-why-soft: #f3e8da;
+  --font-body: "Segoe UI", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --radius: 22px;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--color-bg); color: var(--color-ink); font-family: var(--font-body); font-size: 20px; line-height: 1.4; }
+main { max-width: 880px; margin: 0 auto; padding: 16px 20px 60px; }
+h1 { font-size: clamp(30px, 6vw, 44px); margin: 10px 0 2px; line-height: 1.15; }
+p { margin: 4px 0; }
+.sub { color: var(--color-sub); }
+button { font: inherit; cursor: pointer; border: 0; color: inherit; }
+button:focus-visible, a:focus-visible { outline: 4px solid var(--color-ink); outline-offset: 3px; }
+.btn { background: var(--color-ink); color: var(--color-white); border-radius: 999px; padding: 10px 22px; min-height: 48px; font-weight: 700; }
+.btn.alt { background: var(--color-card); color: var(--color-ink); border: 2px solid var(--color-ink); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+a.navlink { text-decoration: none; display: inline-flex; align-items: center; margin-top: 4px; }
+
+/* ---- question chips ---- */
+.chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; margin-top: 12px; }
+.qchip { background: var(--color-soft); border: 3px solid var(--color-k); border-radius: 18px; padding: 6px 10px; min-height: 56px; text-align: left; }
+.qchip .nm { display: block; font-size: 24px; font-weight: 800; color: var(--color-k); }
+.qchip .ko { display: block; font-size: 14px; color: var(--color-sub); }
+.k-what  { --color-k: var(--color-what);  --color-soft: var(--color-what-soft); }
+.k-with  { --color-k: var(--color-with);  --color-soft: var(--color-with-soft); }
+.k-where { --color-k: var(--color-where); --color-soft: var(--color-where-soft); }
+.k-when  { --color-k: var(--color-when);  --color-soft: var(--color-when-soft); }
+.k-why   { --color-k: var(--color-why);   --color-soft: var(--color-why-soft); }
+
+/* ---- card ---- */
+.card { position: relative; background: var(--color-card); border: 2px solid var(--color-line); border-radius: var(--radius); padding: 18px; margin-top: 16px; }
+.parts { font-size: 16px; font-weight: 700; color: var(--color-sub); }
+.parts b { color: var(--color-ink); border-bottom: 4px solid var(--color-ink); }
+.qtop { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.lvl { font-weight: 800; font-size: 20px; background: var(--color-ink); color: var(--color-white); border-radius: 999px; padding: 2px 16px; }
+.pg { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.progress { display: flex; gap: 5px; flex-wrap: wrap; }
+.progress i { width: 14px; height: 14px; border-radius: 50%; background: var(--color-line); display: block; }
+.progress i.now { background: var(--color-ink); }
+.progress i.done { background: var(--color-good); }
+.num { font-size: 16px; font-weight: 800; color: var(--color-sub); }
+.qask { text-align: center; margin: 12px 0 0; min-height: 56px; }
+.askchip { display: inline-block; background: var(--color-soft); color: var(--color-k); border: 3px solid var(--color-k); border-radius: 999px; padding: 2px 22px; font-size: 28px; font-weight: 800; }
+.qsent { font-size: clamp(28px, 5.5vw, 40px); font-weight: 800; text-align: center; margin: 10px 0 14px; line-height: 1.7; min-height: 140px; }
+.pc { background: var(--color-soft); color: var(--color-k); border-bottom: 5px solid var(--color-k); border-radius: 8px; padding: 0 6px; }
+.blank { display: inline-block; min-width: 3.2ch; border-bottom: 5px solid var(--color-ink); color: var(--color-good); }
+.choices { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.choices.three { grid-template-columns: 1fr 1fr 1fr; }
+.choice { background: var(--color-card); border: 4px solid var(--color-ink); border-radius: var(--radius); padding: 8px 10px; min-height: 64px; font-size: clamp(24px, 5vw, 32px); font-weight: 800; }
+.choice:hover { background: var(--color-paper); }
+.choice.good { background: var(--color-good-soft); border-color: var(--color-good); color: var(--color-good); }
+.choice.bad { animation: shake .4s; opacity: .45; border-color: var(--color-bad); }
+@keyframes shake { 25% { transform: translateX(-9px); } 75% { transform: translateX(9px); } }
+.msg { text-align: center; min-height: 56px; font-size: 21px; font-weight: 700; margin-top: 10px; }
+.msg.good { color: var(--color-good); } .msg.bad { color: var(--color-bad); }
+.notice { position: absolute; inset: 0; z-index: 5; background: var(--color-card); border-radius: var(--radius); display: grid; place-items: center; text-align: center; padding: 10px; font-size: clamp(40px, 9vw, 64px); font-weight: 800; }
+.notice.small { font-size: clamp(30px, 6.5vw, 46px); }
+.notice[hidden] { display: none; }
+.result { text-align: center; padding: 20px 0; }
+.result .score { font-size: 56px; font-weight: 800; }
+.result .row { justify-content: center; margin-top: 12px; }
+
+/* ---- star burst ---- */
+#stars { position: fixed; inset: 0; z-index: 50; pointer-events: none; display: none; overflow: hidden; }
+#stars.on { display: block; }
+.star { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; color: var(--color-star); animation: fly 2.2s ease-out forwards; }
+.star.hero { width: 220px; height: 220px; margin: -110px 0 0 -110px; animation: pop 2.6s ease-out forwards; }
+@keyframes fly { 0% { transform: translate(0,0) scale(.2) rotate(0); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(var(--rot)); opacity: 0; } }
+@keyframes pop { 0% { transform: scale(0) rotate(-40deg); } 30% { transform: scale(1.2) rotate(8deg); } 55% { transform: scale(1) rotate(0); } 85% { opacity: 1; } 100% { transform: scale(1) rotate(0); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .choice.bad { animation: none; }
+  .star { animation-duration: .01s; animation-delay: 1.8s; }
+}
+#hs-toast { position: fixed; left: 50%; bottom: 8%; transform: translateX(-50%); z-index: 90; background: var(--color-ink); color: var(--color-white); border-radius: 999px; padding: 10px 24px; font-weight: 800; font-size: 20px; text-align: center; display: none; max-width: 92vw; }
+#hs-toast.on { display: block; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.4 5.7 21.1l1.5-7.1L1.8 9.2 9 8.4z" fill="currentColor" stroke="#e0a000" stroke-width="1" stroke-linejoin="round"/></symbol>
+</svg>
+
+<main>
+  <a class="btn alt navlink" href="index.html">&#9664; Grammar Island</a>
+  <h1>Stretch a Sentence</h1>
+  <div class="row"><p class="sub">Add more to make it longer.</p><button class="btn alt" id="hear-all" type="button">소리 듣기 켜짐</button></div>
+
+  <div class="chips" id="chips"></div>
+
+  <div class="card" id="quiz"></div>
+</main>
+<div id="stars" aria-hidden="true"></div>
+<script>
+
+/* ---- 별 쌓기: 연습을 끝내면 별이 기기에 저장되고, 별 달력 페이지가 읽어요 ---- */
+const HS_KEY = 'hensieStars';
+const hsFmt = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function hsToast(t) {
+  let e = document.getElementById('hs-toast');
+  if (!e) { e = document.createElement('div'); e.id = 'hs-toast'; e.setAttribute('role', 'status'); document.body.appendChild(e); }
+  e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 3800);
+}
+function earnStar(game, unit) {
+  let all = {}; try { all = JSON.parse(localStorage.getItem(HS_KEY) || '{}'); } catch (e) { all = {}; }
+  const now = new Date(), k = hsFmt(now), list = all[k] = all[k] || [];
+  if (list.some(x => x.u === unit)) { hsToast('You already got this star today'); return false; } // 같은 연습은 하루에 별 1개
+  const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+  const week = Array.from({ length: 7 }, (_, i) => hsFmt(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i)));
+  const wasFull = week.every(x => (all[x] || []).length > 0);
+  list.push({ u: unit, g: game });
+  try { localStorage.setItem(HS_KEY, JSON.stringify(all)); } catch (e) { return false; }
+  const full = week.every(x => (all[x] || []).length > 0);
+  hsToast(!wasFull && full ? '+1 Star! A star every day this week. Big star waiting in Star Calendar!' : '+1 Star! See it in Star Calendar');
+  return true;
+}
+const $ = s => document.querySelector(s);
+let hearing = true;
+function say(t) {
+  if (!hearing || !('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 0.8;
+  speechSynthesis.speak(u);
+}
+$('#hear-all').onclick = e => { hearing = !hearing; e.target.textContent = hearing ? '소리 듣기 켜짐' : '소리 듣기 꺼짐'; };
+
+function starBurst(n) {
+  const box = $('#stars'); box.innerHTML = ''; box.classList.add('on');
+  const mk = cls => { const d = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); d.setAttribute('viewBox', '0 0 24 24'); d.setAttribute('class', cls); d.innerHTML = '<use href="#star"/>'; box.appendChild(d); return d; };
+  mk('star hero');
+  for (let i = 0; i < n; i++) {
+    const s = mk('star'), a = Math.random() * 6.283, r = 160 + Math.random() * Math.min(innerWidth, innerHeight) * .45;
+    s.style.setProperty('--dx', Math.cos(a) * r + 'px'); s.style.setProperty('--dy', Math.sin(a) * r + 'px');
+    s.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg'); s.style.animationDelay = (Math.random() * .5) + 's';
+  }
+  setTimeout(() => box.classList.remove('on'), 3200);
+}
+
+/* ---- question chips ---- */
+const QK = [
+  { k: 'what', nm: 'What?', ko: '무엇을' },
+  { k: 'with', nm: 'Who with?', ko: '누구랑' },
+  { k: 'where', nm: 'Where?', ko: '어디서' },
+  { k: 'when', nm: 'When?', ko: '언제' },
+  { k: 'why', nm: 'Why?', ko: '왜, because' },
+];
+const QN = Object.fromEntries(QK.map(c => [c.k, c.nm]));
+$('#chips').innerHTML = QK.map(c => `<button type="button" class="qchip k-${c.k}" data-s="${c.nm}"><span class="nm">${c.nm}</span><span class="ko">${c.ko}</span></button>`).join('');
+document.querySelectorAll('.qchip').forEach(b => b.onclick = () => say(b.dataset.s));
+
+/* ---- data ---- */
+const HINT = { what: '무엇을 했는지 말해 줘요.', with: '누구랑 했는지: with + 사람', where: '어디서: at/in + 장소', when: '언제: after school, on Sunday 같은 말', why: '왜: because + 이유 문장' };
+const CH = [
+  { base: 'I played', p: ['soccer', 'with Tom', 'at the park', 'after school', 'because it was sunny'] },
+  { base: 'I ate', p: ['ice cream', 'with my mom', 'at the beach', 'on Sunday', 'because it was hot'] },
+];
+const KEYS = ['what', 'with', 'where', 'when', 'why'];
+const G = CH.flatMap((c, ci) => KEYS.map((k, i) => ({ ci, i, k })));
+const J = [
+  { s: 'I like cats ___ I like dogs.', a: 'and', h: '둘 다 좋아요: and' },
+  { s: 'I went to bed ___ I was tired.', a: 'because', h: '자러 간 이유: because' },
+  { s: 'I wanted to play outside ___ it was raining.', a: 'but', h: '하고 싶었는데 못 했어요: but' },
+  { s: 'I ate lunch ___ I drank milk.', a: 'and', h: '두 가지를 했어요: and' },
+  { s: 'I am happy ___ it is my birthday.', a: 'because', h: '행복한 이유: because' },
+];
+const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+
+const root = $('#quiz');
+root.innerHTML = '<div class="notice" hidden></div><div class="parts"></div><div class="qtop"><span class="lvl"></span><div class="pg"><div class="progress"></div><span class="num"></span></div></div><div class="body"></div><div class="msg" aria-live="polite"></div><div class="row act" style="justify-content:center"><button class="btn alt hint" type="button">힌트</button></div><div class="result" hidden></div>';
+const q$ = s => root.querySelector(s);
+let mode = 'g', qi = 0, firstTry = 0, missed = false, locked = true, curHint = '';
+
+const list = () => mode === 'g' ? G : J;
+const drawProg = () => {
+  q$('.progress').innerHTML = list().map((_, i) => `<i class="${i < qi ? 'done' : i === qi ? 'now' : ''}"></i>`).join('');
+  q$('.num').textContent = `${Math.min(qi + 1, list().length)} / ${list().length}`;
+};
+function notice(txt, ms, small, cb) {
+  locked = true; const n = q$('.notice'); n.textContent = txt; n.className = 'notice' + (small ? ' small' : ''); n.hidden = false;
+  setTimeout(() => { n.hidden = true; locked = false; if (cb) cb(); }, ms);
+}
+const sentG = (ci, upto) => `<span class="base">${CH[ci].base}</span>` + KEYS.slice(0, upto).map((k, i) => ` <span class="pc k-${k}">${CH[ci].p[i]}</span>`).join('') + '.';
+const textG = (ci, upto) => CH[ci].base + CH[ci].p.slice(0, upto).map(x => ' ' + x).join('') + '.';
+
+function show() {
+  missed = false; const m = q$('.msg'); m.textContent = ''; m.className = 'msg';
+  q$('.parts').innerHTML = `<span>${mode === 'g' ? '<b>Part 1 Stretch</b>' : 'Part 1 Stretch'}</span> &middot; <span>${mode === 'j' ? '<b>Part 2 Join</b>' : 'Part 2 Join'}</span>`;
+  $('#chips').hidden = mode !== 'g';
+  q$('.act').hidden = false;
+  drawProg();
+  if (mode === 'g') {
+    const s = G[qi], c = CH[s.ci];
+    q$('.lvl').textContent = 'Level ' + (s.ci + 1);
+    curHint = HINT[s.k];
+    const others = KEYS.filter(k => k !== s.k);
+    const fresh = shuffle(others.filter(k => KEYS.indexOf(k) > s.i)), old = shuffle(others.filter(k => KEYS.indexOf(k) < s.i));
+    const wrongs = fresh.concat(old).slice(0, 2);
+    const opts = shuffle([s.k].concat(wrongs));
+    q$('.body').innerHTML = `<div class="qask"><span class="askchip k-${s.k}">${QN[s.k]}</span></div><div class="qsent">${sentG(s.ci, s.i)}</div><div class="choices">${opts.map(k => `<button class="choice" type="button" data-k="${k}">${c.p[KEYS.indexOf(k)]}</button>`).join('')}</div>`;
+    root.querySelectorAll('.choice').forEach(b => b.onclick = () => pickG(b, s));
+    if (s.i === 0) notice('Level ' + (s.ci + 1) + '!', 1000);
+    else locked = false;
+  } else {
+    const q = J[qi]; curHint = q.h;
+    q$('.lvl').textContent = 'Level 3';
+    q$('.body').innerHTML = `<p class="qask sub">Pick the joining word.</p><div class="qsent">${q.s.replace('___', '<span class="blank">&nbsp;</span>')}</div><div class="choices three">${shuffle(['and', 'but', 'because']).map(w => `<button class="choice" type="button">${w}</button>`).join('')}</div>`;
+    root.querySelectorAll('.choice').forEach(b => b.onclick = () => pickJ(b, q));
+    if (qi === 0) notice('Level 3!', 1000); else locked = false;
+  }
+}
+q$('.hint').onclick = () => { const m = q$('.msg'); m.className = 'msg bad'; m.textContent = curHint; };
+
+function wrong(btn) {
+  missed = true; btn.classList.add('bad'); btn.disabled = true;
+  const m = q$('.msg'); m.className = 'msg bad'; m.textContent = curHint;
+}
+function pickG(btn, s) {
+  if (locked) return;
+  if (btn.dataset.k !== s.k) return wrong(btn);
+  locked = true; if (!missed) firstTry++;
+  btn.classList.add('good');
+  q$('.qsent').innerHTML = sentG(s.ci, s.i + 1);
+  const m = q$('.msg'); m.className = 'msg good'; m.textContent = '맞았어요!';
+  say(textG(s.ci, s.i + 1)); qi++;
+  setTimeout(() => {
+    if (s.i < 4) return show();
+    const last = qi >= G.length;
+    notice('Wow, a long sentence!', 1600, true, () => last ? finish() : show());
+  }, 1800);
+}
+function pickJ(btn, q) {
+  if (locked) return;
+  if (btn.textContent !== q.a) return wrong(btn);
+  locked = true; if (!missed) firstTry++;
+  btn.classList.add('good'); q$('.blank').textContent = q.a;
+  const m = q$('.msg'); m.className = 'msg good'; m.textContent = '맞았어요!';
+  say(q.s.replace('___', q.a)); qi++;
+  setTimeout(() => qi < J.length ? show() : finish(), 1800);
+}
+function finish() {
+  qi = list().length; drawProg(); q$('.num').textContent = `${list().length} / ${list().length}`;
+  q$('.body').innerHTML = ''; q$('.msg').textContent = ''; q$('.act').hidden = true;
+  const r = q$('.result'); r.hidden = false;
+  const n = list().length;
+  if (mode === 'g') {
+    r.innerHTML = `<div class="score">${firstTry} / ${n}</div><p>한 번에 맞힌 개수예요. 끝까지 해냈어요!</p><div class="row"><button class="btn" type="button" id="nx">Next: Join them!</button><button class="btn alt" type="button" id="again">다시 하기</button></div>`;
+    r.querySelector('#nx').onclick = () => start('j');
+    r.querySelector('#again').onclick = () => start('g');
+    earnStar('stretch', 'stretch:grow');
+  } else {
+    r.innerHTML = `<div class="score">${firstTry} / ${n}</div><p>한 번에 맞힌 개수예요. 끝까지 해냈어요!</p><div class="row"><button class="btn" type="button" id="again">다시 하기</button><button class="btn alt" type="button" id="p1">Part 1 Stretch</button></div>`;
+    r.querySelector('#again').onclick = () => start('j');
+    r.querySelector('#p1').onclick = () => start('g');
+    earnStar('stretch', 'stretch:join');
+  }
+  starBurst(firstTry === n ? 24 : 10);
+}
+function start(m) { mode = m; qi = 0; firstTry = 0; q$('.result').hidden = true; show(); }
+start('g');
+</script>
+</body>
+</html>

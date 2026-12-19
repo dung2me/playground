@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammar Island 15: Three-Sentence Story</title>
+<style>
+/* Hallmark · genre: modern-minimal · theme: custom */
+:root {
+  --color-bg: #fffaf0;
+  --color-card: #ffffff;
+  --color-ink: #26303b;
+  --color-sub: #5b6672;
+  --color-line: #e6dcc8;
+  --color-good: #1f9d55;
+  --color-good-soft: #dcf5e6;
+  --color-bad: #d6453d;
+  --color-star: #ffc81e;
+  --color-white: #ffffff;
+  --color-paper: #f3efe4;
+  --color-shadow: rgba(38, 48, 59, .3);
+  --color-mark: #ffe45c;
+  --color-first: #2f6fe4;  --color-first-soft: #e3edff;
+  --color-then: #0e7a8a;   --color-then-soft: #dcf3f6;
+  --color-after: #c4560a;  --color-after-soft: #ffeadb;
+  --color-fin: #c2185b;    --color-fin-soft: #fde4ee;
+  --font-body: "Segoe UI", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --radius: 22px;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--color-bg); color: var(--color-ink); font-family: var(--font-body); font-size: 20px; line-height: 1.4; }
+main { max-width: 880px; margin: 0 auto; padding: 16px 20px 60px; }
+h1 { font-size: clamp(30px, 6vw, 44px); margin: 10px 0 2px; line-height: 1.15; }
+p { margin: 4px 0; }
+.sub { color: var(--color-sub); }
+button { font: inherit; cursor: pointer; border: 0; color: inherit; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 4px solid var(--color-ink); outline-offset: 3px; }
+.btn { background: var(--color-ink); color: var(--color-white); border-radius: 999px; padding: 10px 22px; min-height: 48px; font-weight: 700; }
+.btn.alt { background: var(--color-card); color: var(--color-ink); border: 2px solid var(--color-ink); }
+.btn:disabled { opacity: .35; cursor: default; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+a.navlink { text-decoration: none; display: inline-flex; align-items: center; margin-top: 4px; }
+
+/* ---- order words strip ---- */
+.strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.ord { background: var(--color-soft); border: 3px solid var(--color-k); border-radius: 18px; min-height: 64px; padding: 4px 6px; font-size: clamp(20px, 4vw, 26px); font-weight: 800; color: var(--color-k); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; }
+.ord small { font-size: 15px; font-weight: 700; color: var(--color-after); }
+.k-first { --color-k: var(--color-first); --color-soft: var(--color-first-soft); }
+.k-then { --color-k: var(--color-then); --color-soft: var(--color-then-soft); }
+.k-after { --color-k: var(--color-after); --color-soft: var(--color-after-soft); }
+.k-fin { --color-k: var(--color-fin); --color-soft: var(--color-fin-soft); }
+.c-first { color: var(--color-first); } .c-then { color: var(--color-then); } .c-after { color: var(--color-after); } .c-fin { color: var(--color-fin); }
+.c-first, .c-then, .c-after, .c-fin { font-weight: 800; }
+.parts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.part { border: 2px solid var(--color-line); border-radius: 999px; min-height: 48px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; color: var(--color-sub); background: var(--color-card); text-align: center; padding: 0 8px; }
+.part.now { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-white); }
+.part.fin { border-color: var(--color-good); color: var(--color-good); }
+
+/* ---- card ---- */
+.card { position: relative; background: var(--color-card); border: 2px solid var(--color-line); border-radius: var(--radius); padding: 14px 18px 18px; margin-top: 14px; }
+.qtop { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.lvl { font-weight: 800; font-size: 20px; background: var(--color-ink); color: var(--color-white); border-radius: 999px; padding: 2px 16px; }
+.cnt { font-weight: 800; color: var(--color-sub); }
+.progress { display: flex; gap: 6px; flex-wrap: wrap; }
+.progress i { width: 14px; height: 14px; border-radius: 50%; background: var(--color-line); display: block; }
+.progress i.now { background: var(--color-ink); }
+.progress i.done { background: var(--color-good); }
+.lvnote { margin: 10px 0 0; text-align: center; font-weight: 800; font-size: 20px; background: var(--color-mark); border-radius: 12px; padding: 6px 12px; }
+.qask { text-align: center; font-size: 20px; font-weight: 700; color: var(--color-sub); margin: 8px 0 6px; }
+.rows { display: grid; gap: 10px; margin: 6px 0 12px; }
+.r3 { display: grid; grid-template-columns: 96px 1fr; gap: 10px; align-items: center; }
+.crow { display: grid; grid-template-columns: 168px 1fr; gap: 10px; align-items: center; }
+.hd { min-height: 64px; display: flex; align-items: center; justify-content: center; border-radius: 16px; font-weight: 800; font-size: 20px; }
+.hd.w { background: var(--color-soft); color: var(--color-k); border: 3px solid var(--color-k); }
+.hd svg { width: 52px; height: 52px; fill: var(--color-white); stroke: var(--color-ink); stroke-width: 3; }
+.hd svg text { fill: var(--color-ink); stroke: none; font: 800 26px var(--font-body); text-anchor: middle; }
+.slot { min-height: 64px; border: 3px dashed var(--color-line); background: var(--color-paper); border-radius: 16px; padding: 6px 12px; font-size: clamp(20px, 4vw, 26px); font-weight: 700; text-align: left; color: var(--color-ink); line-height: 1.25; width: 100%; }
+.slot.chipslot { text-align: center; font-weight: 800; }
+.slot.over { border-color: var(--color-ink); background: var(--color-mark); }
+.slot.has { border-style: solid; border-color: var(--color-ink); background: var(--color-card); }
+.slot.ok { border-style: solid; border-color: var(--color-good); background: var(--color-good-soft); }
+.slot.no { animation: shake .45s; border-color: var(--color-bad); }
+.row3.rd .slot, .rd .slot, .rd .stext { outline: 4px solid var(--color-ink); outline-offset: 2px; }
+.stext { font-size: clamp(20px, 4vw, 26px); font-weight: 700; padding: 6px 8px; border-radius: 12px; line-height: 1.3; }
+.bank { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; min-height: 64px; }
+.bank.stack { flex-direction: column; align-items: stretch; }
+.pc { background: var(--color-card); border: 3px solid var(--color-ink); border-radius: 16px; min-height: 56px; padding: 8px 14px; font-size: clamp(20px, 4vw, 26px); font-weight: 700; color: var(--color-ink); text-align: left; touch-action: none; }
+.pc.chip { text-align: center; font-weight: 800; border-color: var(--color-k); color: var(--color-k); background: var(--color-soft); min-width: 120px; }
+.pc.sel { background: var(--color-mark); box-shadow: 0 0 0 4px var(--color-ink) inset; }
+.pc.drag { position: relative; z-index: 20; box-shadow: 0 10px 18px var(--color-shadow); cursor: grabbing; }
+.hint { margin: 12px 0 0; text-align: center; font-weight: 700; color: var(--color-bad); min-height: 28px; }
+.done-box { text-align: center; padding: 6px 0 4px; }
+.done-box h2 { margin: 6px 0 8px; font-size: clamp(28px, 6vw, 40px); }
+.done-box .note { font-weight: 800; font-size: 22px; color: var(--color-first); margin: 12px 0 14px; }
+@keyframes shake { 25% { transform: translateX(-9px); } 75% { transform: translateX(9px); } }
+
+/* ---- star burst ---- */
+#stars { position: fixed; inset: 0; z-index: 50; pointer-events: none; display: none; overflow: hidden; }
+#stars.on { display: block; }
+.star { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; color: var(--color-star); animation: fly 2.2s ease-out forwards; }
+.star.hero { width: 220px; height: 220px; margin: -110px 0 0 -110px; animation: pop 2.6s ease-out forwards; }
+@keyframes fly { 0% { transform: translate(0,0) scale(.2) rotate(0); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(var(--rot)); opacity: 0; } }
+@keyframes pop { 0% { transform: scale(0) rotate(-40deg); } 30% { transform: scale(1.2) rotate(8deg); } 55% { transform: scale(1) rotate(0); } 85% { opacity: 1; } 100% { transform: scale(1) rotate(0); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .star { animation-duration: .01s; animation-delay: 1.8s; }
+}
+#hs-toast { position: fixed; left: 50%; bottom: 8%; transform: translateX(-50%); z-index: 90; background: var(--color-ink); color: var(--color-white); border-radius: 999px; padding: 10px 24px; font-weight: 800; font-size: 20px; text-align: center; display: none; max-width: 92vw; }
+#hs-toast.on { display: block; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.4 5.7 21.1l1.5-7.1L1.8 9.2 9 8.4z" fill="currentColor" stroke="#e0a000" stroke-width="1" stroke-linejoin="round"/></symbol>
+</svg>
+
+<main>
+  <a class="btn alt navlink" href="index.html">&#9664; Grammar Island</a>
+  <h1>Three-Sentence Story</h1>
+  <div class="row"><p class="sub">Put the story in order.</p><button class="btn alt" id="hear-all" type="button">소리 듣기 켜짐</button></div>
+
+  <div class="strip">
+    <button type="button" class="ord k-first" data-s="First">First</button>
+    <button type="button" class="ord k-then" data-s="Then">Then<small>or After that</small></button>
+    <button type="button" class="ord k-fin" data-s="Finally">Finally</button>
+  </div>
+  <div class="parts"><div class="part" id="p1">Part 1 Put in order</div><div class="part" id="p2">Part 2 Add the words</div></div>
+
+  <div class="card" id="quiz"></div>
+</main>
+<div id="stars" aria-hidden="true"></div>
+<script>
+
+/* ---- 별 쌓기: 연습을 끝내면 별이 기기에 저장되고, 별 달력 페이지가 읽어요 ---- */
+const HS_KEY = 'hensieStars';
+const hsFmt = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function hsToast(t) {
+  let e = document.getElementById('hs-toast');
+  if (!e) { e = document.createElement('div'); e.id = 'hs-toast'; e.setAttribute('role', 'status'); document.body.appendChild(e); }
+  e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 3800);
+}
+function earnStar(game, unit) {
+  let all = {}; try { all = JSON.parse(localStorage.getItem(HS_KEY) || '{}'); } catch (e) { all = {}; }
+  const now = new Date(), k = hsFmt(now), list = all[k] = all[k] || [];
+  if (list.some(x => x.u === unit)) { hsToast('You already got this star today'); return false; } // 같은 연습은 하루에 별 1개
+  const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+  const week = Array.from({ length: 7 }, (_, i) => hsFmt(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i)));
+  const wasFull = week.every(x => (all[x] || []).length > 0);
+  list.push({ u: unit, g: game });
+  try { localStorage.setItem(HS_KEY, JSON.stringify(all)); } catch (e) { return false; }
+  const full = week.every(x => (all[x] || []).length > 0);
+  hsToast(!wasFull && full ? '+1 Star! A star every day this week. Big star waiting in Star Calendar!' : '+1 Star! See it in Star Calendar');
+  return true;
+}
+const $ = s => document.querySelector(s);
+let hearing = true;
+function say(t) {
+  if (!hearing || !('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 0.8;
+  speechSynthesis.speak(u);
+}
+$('#hear-all').onclick = e => { hearing = !hearing; e.target.textContent = hearing ? '소리 듣기 켜짐' : '소리 듣기 꺼짐'; };
+
+function starBurst(n) {
+  const box = $('#stars'); box.innerHTML = ''; box.classList.add('on');
+  const mk = cls => { const d = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); d.setAttribute('viewBox', '0 0 24 24'); d.setAttribute('class', cls); d.innerHTML = '<use href="#star"/>'; box.appendChild(d); return d; };
+  mk('star hero');
+  for (let i = 0; i < n; i++) {
+    const s = mk('star'), a = Math.random() * 6.283, r = 160 + Math.random() * Math.min(innerWidth, innerHeight) * .45;
+    s.style.setProperty('--dx', Math.cos(a) * r + 'px'); s.style.setProperty('--dy', Math.sin(a) * r + 'px');
+    s.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg'); s.style.animationDelay = (Math.random() * .5) + 's';
+  }
+  setTimeout(() => box.classList.remove('on'), 3200);
+}
+
+
+/* ---- items: s = 3 sentences in the right order ---- */
+const H1 = 'First, Then, Finally 순서예요. 문장 맨 앞 말을 봐요.';
+const H3 = '처음은 First, 중간은 Then이나 After that, 마지막은 Finally예요.';
+const ITEMS = [
+  { lv: 1, s: ['First, I woke up.', 'Then, I brushed my teeth.', 'Finally, I ate breakfast.'], h: H1 },
+  { lv: 1, s: ['First, I put on my shoes.', 'Then, I opened the door.', 'Finally, I went outside.'], h: H1 },
+  { lv: 1, s: ['First, we got on the bus.', 'Then, we rode to the zoo.', 'Finally, we saw the lions.'], h: H1 },
+  { lv: 1, s: ['First, I took out my crayons.', 'Then, I drew a cat.', 'Finally, I showed Mom my picture.'], h: H1 },
+  { lv: 2, s: ['I planted a seed.', 'I watered it every day.', 'A flower grew.'], h: '씨앗을 심어야 물을 줄 수 있어요. 꽃은 맨 나중이에요.' },
+  { lv: 2, s: ['I made a snowball.', 'I threw it at Dad.', 'Dad laughed.'], h: '눈뭉치를 만들어야 던질 수 있어요.' },
+  { lv: 2, s: ['I got into the pool.', 'I swam to the end.', 'I got out and dried off.'], h: '물에 들어가야 수영할 수 있어요. 나오는 건 마지막이에요.' },
+  { lv: 2, s: ['Mom mixed the flour and eggs.', 'She baked the cake.', 'We ate the cake together.'], h: '반죽을 먼저 하고, 굽고, 마지막에 먹어요.' },
+  { lv: 3, c: 1, s: ['I went to the park.', 'I played on the swings.', 'I came home.'], h: H3 },
+  { lv: 3, c: 1, s: ['I washed my hands.', 'I ate lunch.', 'I took a nap.'], h: H3 },
+  { lv: 3, c: 1, s: ['We went to the store.', 'We bought apples.', 'We made apple juice.'], h: H3 },
+  { lv: 3, c: 1, s: ['I read a book.', 'I turned off the light.', 'I fell asleep.'], h: H3 },
+];
+const LVNOTE = { 1: 'Level 1: Look at First, Then, Finally.', 2: 'Level 2: No order words! What happens first?', 3: 'Level 3: Add the order words.' };
+const WORDS = ['First,', 'Then,', 'After that,', 'Finally,'];
+const PREF = ['First', 'Then', 'Finally'];
+const KCLS = { 'First,': 'first', 'Then,': 'then', 'After that,': 'after', 'Finally,': 'fin' };
+const NUMSVG = n => `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><text x="24" y="33">${n}</text></svg>`;
+const keep = new Set(['I', 'Mom', 'Dad']);
+const lc = s => keep.has(s.split(' ')[0]) ? s : s[0].toLowerCase() + s.slice(1);
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const fmt = t => t.replace(/^(First|Then|After that|Finally),/, (m, w) => `<span class="c-${KCLS[m]}">${m}</span>`);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+document.querySelectorAll('.ord').forEach(b => b.onclick = () => say(b.dataset.s));
+
+/* ---- state ---- */
+const root = $('#quiz');
+let idx = 0, slots = [], locked = [], order = [], sel = null, busy = false, dragged = false, wrong = false, readTok = 0, nextT = 0;
+let part = 1, firstTry = [0, 0];
+const range = p => p === 1 ? [0, 8] : [8, 12];
+
+function startItem() {
+  const it = ITEMS[idx];
+  slots = [null, null, null]; locked = [false, false, false]; sel = null; busy = false; wrong = false;
+  if (it.c) {
+    slots = [0, 1, 2].map(() => null);
+    order = shuffle(WORDS);
+  } else {
+    do { order = shuffle([0, 1, 2]); } while (order.join() === '0,1,2');
+  }
+  draw('');
+}
+const lineText = (it, i) => it.c ? (slots[i] ? slots[i] + ' ' + lc(it.s[i]) : cap(it.s[i])) : (it.lv === 2 && locked[i] ? PREF[i] + ', ' + lc(it.s[i]) : it.s[i]);
+function draw(hint) {
+  const it = ITEMS[idx], [a, b] = range(part), n = idx - a;
+  $('#p1').className = 'part' + (part === 1 ? ' now' : ' fin'); $('#p2').className = 'part' + (part === 2 ? ' now' : '');
+  const used = new Set(slots.filter(v => v !== null));
+  const bankItems = order.filter(v => !used.has(v));
+  let rows = '';
+  for (let i = 0; i < 3; i++) {
+    const cls = 'slot' + (slots[i] !== null ? (locked[i] ? ' ok' : ' has') : '');
+    if (it.c) {
+      rows += `<div class="crow" data-i="${i}"><button type="button" class="${cls} chipslot${slots[i] ? ' c-' + KCLS[slots[i]] : ''}" data-i="${i}" aria-label="Order word ${i + 1}">${slots[i] || '&nbsp;'}</button><span class="stext">${slots[i] ? lc(it.s[i]) : '___ ' + cap(it.s[i])}</span></div>`;
+    } else {
+      const head = it.lv === 1 ? `<span class="hd">${NUMSVG(i + 1)}</span>` : `<span class="hd w k-${['first', 'then', 'fin'][i]}">${PREF[i]}</span>`;
+      rows += `<div class="r3" data-i="${i}">${head}<button type="button" class="${cls}" data-i="${i}" aria-label="Place ${i + 1}">${slots[i] !== null ? fmt(lineText(it, i)) : '&nbsp;'}</button></div>`;
+    }
+  }
+  const bank = bankItems.map(v => it.c ? `<button type="button" class="pc chip k-${KCLS[v]}" data-v="${v}">${v}</button>` : `<button type="button" class="pc" data-v="${v}">${fmt(it.s[v])}</button>`).join('');
+  root.innerHTML = `<div class="qtop"><span class="lvl">Level ${it.lv}</span><div class="progress">${Array.from({ length: b - a }, (_, i) => `<i class="${i < n ? 'done' : i === n ? 'now' : ''}"></i>`).join('')}</div><span class="cnt">${n + 1} / ${b - a}</span></div>
+    ${n === 0 || it.lv !== ITEMS[idx - 1].lv ? `<p class="lvnote">${LVNOTE[it.lv]}</p>` : ''}
+    <p class="qask">${it.c ? 'Put an order word in each blank.' : 'Put the sentences in order.'}</p>
+    <div class="rows">${rows}</div>
+    <div class="bank${it.c ? '' : ' stack'}">${bank}</div>
+    <p class="hint" aria-live="polite">${hint ? hint : ''}</p>`;
+  root.querySelectorAll('.slot').forEach(s => s.onclick = () => slotTap(+s.dataset.i));
+  root.querySelectorAll('.pc').forEach(wire);
+  if (sel !== null) { const e = root.querySelector(`.pc[data-v="${sel}"]`); if (e) e.classList.add('sel'); }
+}
+const slotAt = e => document.elementsFromPoint(e.clientX, e.clientY).find(el => el.classList && el.classList.contains('slot') && root.contains(el));
+function wire(el) {
+  const v = el.dataset.v, val = ITEMS[idx].c ? v : +v;
+  let x0, y0, down = false, moving = false;
+  el.onpointerdown = e => { if (busy) return; down = true; moving = false; x0 = e.clientX; y0 = e.clientY; try { el.setPointerCapture(e.pointerId); } catch (_) {} };
+  el.onpointermove = e => {
+    if (!down) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0;
+    if (!moving && Math.hypot(dx, dy) > 8) { moving = true; el.classList.add('drag'); }
+    if (moving) {
+      el.style.transform = `translate(${dx}px,${dy}px)`;
+      root.querySelectorAll('.slot').forEach(s => s.classList.remove('over'));
+      const t = slotAt(e); if (t && !locked[+t.dataset.i]) t.classList.add('over');
+    }
+  };
+  el.onpointerup = e => {
+    if (!down) return; down = false;
+    if (moving) {
+      dragged = true; setTimeout(() => dragged = false, 0);
+      const t = slotAt(e);
+      el.classList.remove('drag'); el.style.transform = '';
+      root.querySelectorAll('.slot').forEach(s => s.classList.remove('over'));
+      if (t) put(val, +t.dataset.i); else draw('');
+    }
+  };
+  el.onpointercancel = () => { down = false; el.classList.remove('drag'); el.style.transform = ''; };
+  el.onclick = () => { if (dragged || busy) return; sel = sel === val ? null : val; draw(''); };
+}
+function slotTap(i) {
+  if (busy || locked[i]) return;
+  if (sel !== null) { put(sel, i); return; }
+  if (slots[i] !== null) { slots[i] = null; draw(''); }
+}
+function put(val, i) {
+  if (busy || locked[i]) return;
+  slots[i] = val; sel = null;
+  draw('');
+  if (slots.every((v, k) => v !== null || locked[k])) { busy = true; setTimeout(judge, 350); }
+}
+const okAt = (it, i) => it.c ? (i === 1 ? slots[i] === 'Then,' || slots[i] === 'After that,' : slots[i] === WORDS[i === 0 ? 0 : 3]) : slots[i] === i;
+function judge() {
+  const it = ITEMS[idx], bad = [];
+  for (let i = 0; i < 3; i++) if (!locked[i]) { if (okAt(it, i)) locked[i] = true; else bad.push(i); }
+  if (!bad.length) { success(); return; }
+  wrong = true;
+  draw(it.h);
+  bad.forEach(i => root.querySelector(`.slot[data-i="${i}"]`).classList.add('no'));
+  setTimeout(() => { bad.forEach(i => slots[i] = null); busy = false; draw(it.h); }, 650);
+}
+function success() {
+  const it = ITEMS[idx], p = part - 1; if (!wrong) firstTry[p]++;
+  draw('');
+  const lines = [0, 1, 2].map(i => it.c ? slots[i] + ' ' + lc(it.s[i]) : (it.lv === 2 ? PREF[i] + ', ' + lc(it.s[i]) : it.s[i]));
+  if (it.lv === 2) { locked = [true, true, true]; draw(''); }
+  const rows = [...root.querySelectorAll('.rows > div')];
+  rows.forEach((r, i) => { if (!it.c) { r.querySelector('.slot').innerHTML = fmt(lines[i]); } r.querySelector('.slot').classList.add('ok'); });
+  const tok = ++readTok; let i = 0; const quick = !hearing || !('speechSynthesis' in window);
+  const step = () => {
+    if (tok !== readTok) return;
+    rows.forEach(r => r.classList.remove('rd'));
+    if (i >= 3) { nextT = setTimeout(advance, quick ? 900 : 2000); return; }
+    const r = rows[i], t = lines[i]; i++; r.classList.add('rd');
+    let went = false; const go = () => { if (!went) { went = true; step(); } };
+    if (!quick) { const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 0.8; u.onend = go; u.onerror = go; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+    setTimeout(go, quick ? 600 : Math.max(2200, t.length * 160));
+  };
+  step();
+}
+function advance() {
+  const [a, b] = range(part);
+  if (idx + 1 < b) { idx++; startItem(); return; }
+  root.innerHTML = `<div class="done-box"><h2>Part ${part} done!</h2><p class="sub">${firstTry[part - 1]} / ${b - a} right the first time</p>
+    <div class="row" style="justify-content:center;margin-top:12px">${part === 1 ? '<button class="btn" type="button" id="nx">Next: Add the words!</button>' : '<button class="btn" type="button" id="again">Play again</button>'}</div>
+    ${part === 1 ? '' : '<p class="note">You can tell a story with First, Then, Finally!</p>'}</div>`;
+  $('#p1').className = 'part fin'; if (part === 2) $('#p2').className = 'part fin';
+  starBurst(part === 1 ? 24 : 36); earnStar('order', part === 1 ? 'order:arrange' : 'order:connect');
+  if (part === 1) $('#nx').onclick = () => { part = 2; idx = 8; startItem(); };
+  else $('#again').onclick = () => { part = 1; idx = 0; firstTry = [0, 0]; startItem(); };
+}
+startItem();
+</script>
+</body>
+</html>

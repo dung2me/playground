@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammar Island 11: Full Sentence Answers</title>
+<style>
+/* Hallmark · genre: modern-minimal · theme: custom */
+:root {
+  --color-bg: #fffaf0;
+  --color-card: #ffffff;
+  --color-ink: #26303b;
+  --color-sub: #5b6672;
+  --color-line: #e6dcc8;
+  --color-good: #1f9d55;
+  --color-good-soft: #dcf5e6;
+  --color-bad: #d6453d;
+  --color-star: #ffc81e;
+  --color-white: #ffffff;
+  --color-paper: #f3efe4;
+  --color-shadow: rgba(38, 48, 59, .3);
+  --color-mark: #ffe45c;
+  --color-subj: #2f6fe4;  --color-subj-soft: #e3edff;
+  --color-verb: #c2185b;  --color-verb-soft: #fde4ee;
+  --color-noun: #0e7a8a;  --color-noun-soft: #dcf3f6;
+  --color-pron: #c4560a;  --color-pron-soft: #ffeadb;
+  --font-body: "Segoe UI", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --radius: 22px;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--color-bg); color: var(--color-ink); font-family: var(--font-body); font-size: 20px; line-height: 1.4; }
+main { max-width: 880px; margin: 0 auto; padding: 16px 20px 60px; }
+h1 { font-size: clamp(30px, 6vw, 44px); margin: 10px 0 2px; line-height: 1.15; }
+p { margin: 4px 0; }
+.sub { color: var(--color-sub); }
+button { font: inherit; cursor: pointer; border: 0; color: inherit; }
+button:focus-visible, a:focus-visible, .slot:focus-visible { outline: 4px solid var(--color-ink); outline-offset: 3px; }
+.btn { background: var(--color-ink); color: var(--color-white); border-radius: 999px; padding: 10px 22px; min-height: 48px; font-weight: 700; }
+.btn.alt { background: var(--color-card); color: var(--color-ink); border: 2px solid var(--color-ink); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+a.navlink { text-decoration: none; display: inline-flex; align-items: center; margin-top: 4px; }
+
+/* ---- concept row ---- */
+.concept { background: var(--color-card); border: 2px solid var(--color-line); border-radius: var(--radius); padding: 10px 12px; margin-top: 12px; }
+.exbtn { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; background: var(--color-paper); border-radius: 16px; padding: 6px 14px; min-height: 52px; width: 100%; text-align: left; font-size: 24px; font-weight: 800; }
+.exbtn .q { color: var(--color-subj); }
+.exbtn s { color: var(--color-sub); font-weight: 600; text-decoration-thickness: 3px; }
+.exbtn b { color: var(--color-good); }
+.cchips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.cchip { background: var(--color-card); border: 2px solid var(--color-ink); border-radius: 999px; padding: 6px 16px; min-height: 48px; font-size: 18px; font-weight: 700; }
+.cchip:hover { background: var(--color-paper); }
+
+/* ---- phase bar ---- */
+.phases { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.phases span { border: 2px solid var(--color-line); border-radius: 999px; padding: 2px 16px; font-size: 17px; font-weight: 700; color: var(--color-sub); }
+.phases span.on { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-white); }
+
+/* ---- card ---- */
+.card { position: relative; background: var(--color-card); border: 2px solid var(--color-line); border-radius: var(--radius); padding: 18px; margin-top: 10px; }
+.qtop { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.lvl { font-weight: 800; font-size: 20px; background: var(--color-ink); color: var(--color-white); border-radius: 999px; padding: 2px 16px; }
+.cnt { font-weight: 800; color: var(--color-sub); font-size: 18px; }
+.progress { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+.progress i { width: 14px; height: 14px; border-radius: 50%; background: var(--color-line); display: block; }
+.progress i.now { background: var(--color-ink); }
+.progress i.done { background: var(--color-good); }
+.bubq { display: block; width: 100%; background: var(--color-subj-soft); border: 3px solid var(--color-subj); border-radius: 26px; padding: 10px 18px; margin: 14px 0; min-height: 76px; text-align: center; font-size: clamp(28px, 6vw, 42px); font-weight: 800; }
+.choices { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.choice { background: var(--color-card); border: 4px solid var(--color-ink); border-radius: var(--radius); padding: 8px 12px; min-height: 68px; font-size: clamp(24px, 5vw, 32px); font-weight: 800; }
+.choice:hover { background: var(--color-paper); }
+.choice.good { background: var(--color-good-soft); border-color: var(--color-good); }
+.choice.bad { border-color: var(--color-bad); animation: shake .4s; opacity: .45; }
+.pc0, .pc1, .pc2, .pc3 { border-radius: 8px; padding: 0 6px; }
+.pc0 { background: var(--color-subj-soft); color: var(--color-subj); }
+.pc1 { background: var(--color-verb-soft); color: var(--color-verb); }
+.pc2 { background: var(--color-noun-soft); color: var(--color-noun); }
+.pc3 { background: var(--color-pron-soft); color: var(--color-pron); }
+@keyframes shake { 25% { transform: translateX(-9px); } 75% { transform: translateX(9px); } }
+.msg { text-align: center; min-height: 60px; font-size: 21px; font-weight: 700; margin-top: 8px; }
+.msg.good { color: var(--color-good); } .msg.bad { color: var(--color-bad); }
+.notice { position: absolute; inset: 0; z-index: 5; background: var(--color-card); border-radius: var(--radius); display: grid; place-items: center; font-size: clamp(40px, 9vw, 64px); font-weight: 800; }
+.notice[hidden] { display: none; }
+.result { text-align: center; padding: 20px 0; }
+.result .score { font-size: 56px; font-weight: 800; }
+.result .row { justify-content: center; margin-top: 10px; }
+
+/* ---- build ---- */
+.slots { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 10px 0; }
+.slot { min-width: 96px; min-height: 58px; border: 3px dashed var(--color-sub); border-radius: 14px; display: inline-grid; place-items: center; padding: 0 12px; background: var(--color-card); font-size: clamp(22px, 4.6vw, 30px); font-weight: 800; }
+.slot.over { border-color: var(--color-ink); background: var(--color-star); }
+.slot.ok { border: 3px solid var(--color-good); background: var(--color-good-soft); color: var(--color-good); }
+.slot.no { border-color: var(--color-bad); animation: shake .4s; }
+.bank { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; padding: 12px; border-radius: var(--radius); background: var(--color-paper); border: 2px dashed var(--color-sub); min-height: 80px; }
+.chip { background: var(--color-card); border: 3px solid var(--color-ink); border-radius: 16px; padding: 6px 18px; min-height: 52px; font-size: 28px; font-weight: 800; touch-action: none; user-select: none; -webkit-user-select: none; }
+.chip:hover { box-shadow: 0 4px 0 var(--color-ink); }
+.chip.sel { background: var(--color-star); }
+.chip.drag { position: relative; z-index: 20; box-shadow: 0 10px 18px var(--color-shadow); cursor: grabbing; }
+.chip:disabled { opacity: .25; cursor: default; box-shadow: none; }
+
+/* ---- star burst ---- */
+#stars { position: fixed; inset: 0; z-index: 50; pointer-events: none; display: none; overflow: hidden; }
+#stars.on { display: block; }
+.star { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; color: var(--color-star); animation: fly 2.2s ease-out forwards; }
+.star.hero { width: 220px; height: 220px; margin: -110px 0 0 -110px; animation: pop 2.6s ease-out forwards; }
+@keyframes fly { 0% { transform: translate(0,0) scale(.2) rotate(0); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(var(--rot)); opacity: 0; } }
+@keyframes pop { 0% { transform: scale(0) rotate(-40deg); } 30% { transform: scale(1.2) rotate(8deg); } 55% { transform: scale(1) rotate(0); } 85% { opacity: 1; } 100% { transform: scale(1) rotate(0); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .choice.bad, .slot.no { animation: none; }
+  .star { animation-duration: .01s; animation-delay: 1.8s; }
+}
+#hs-toast { position: fixed; left: 50%; bottom: 8%; transform: translateX(-50%); z-index: 90; background: var(--color-ink); color: var(--color-white); border-radius: 999px; padding: 10px 24px; font-weight: 800; font-size: 20px; text-align: center; display: none; max-width: 92vw; }
+#hs-toast.on { display: block; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.4 5.7 21.1l1.5-7.1L1.8 9.2 9 8.4z" fill="currentColor" stroke="#e0a000" stroke-width="1" stroke-linejoin="round"/></symbol>
+</svg>
+
+<main>
+  <a class="btn alt navlink" href="index.html">&#9664; Grammar Island</a>
+  <h1>Full Sentence Answers</h1>
+  <div class="row"><p class="sub">Answer with a whole sentence.</p><button class="btn alt" id="hear-all" type="button">소리 듣기 켜짐</button></div>
+
+  <div class="concept">
+    <button class="exbtn" id="ex" type="button"><span class="q">What did you eat?</span><span>&rarr;</span><s>Pizza.</s><b>I ate pizza.</b></button>
+    <div class="cchips" id="cchips"></div>
+  </div>
+
+  <div class="phases" id="phases"><span>Part 1 Quiz</span><span>Part 2 Build</span></div>
+  <div class="card" id="card"></div>
+</main>
+<div id="stars" aria-hidden="true"></div>
+<script>
+
+/* ---- 별 쌓기: 연습을 끝내면 별이 기기에 저장되고, 별 달력 페이지가 읽어요 ---- */
+const HS_KEY = 'hensieStars';
+const hsFmt = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function hsToast(t) {
+  let e = document.getElementById('hs-toast');
+  if (!e) { e = document.createElement('div'); e.id = 'hs-toast'; e.setAttribute('role', 'status'); document.body.appendChild(e); }
+  e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 3800);
+}
+function earnStar(game, unit) {
+  let all = {}; try { all = JSON.parse(localStorage.getItem(HS_KEY) || '{}'); } catch (e) { all = {}; }
+  const now = new Date(), k = hsFmt(now), list = all[k] = all[k] || [];
+  if (list.some(x => x.u === unit)) { hsToast('You already got this star today'); return false; } // 같은 연습은 하루에 별 1개
+  const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+  const week = Array.from({ length: 7 }, (_, i) => hsFmt(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i)));
+  const wasFull = week.every(x => (all[x] || []).length > 0);
+  list.push({ u: unit, g: game });
+  try { localStorage.setItem(HS_KEY, JSON.stringify(all)); } catch (e) { return false; }
+  const full = week.every(x => (all[x] || []).length > 0);
+  hsToast(!wasFull && full ? '+1 Star! A star every day this week. Big star waiting in Star Calendar!' : '+1 Star! See it in Star Calendar');
+  return true;
+}
+const $ = s => document.querySelector(s);
+let hearing = true;
+function say(t) {
+  if (!hearing || !('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 0.8;
+  speechSynthesis.speak(u);
+}
+$('#hear-all').onclick = e => { hearing = !hearing; e.target.textContent = hearing ? '소리 듣기 켜짐' : '소리 듣기 꺼짐'; };
+
+function starBurst(n) {
+  const box = $('#stars'); box.innerHTML = ''; box.classList.add('on');
+  const mk = cls => { const d = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); d.setAttribute('viewBox', '0 0 24 24'); d.setAttribute('class', cls); d.innerHTML = '<use href="#star"/>'; box.appendChild(d); return d; };
+  mk('star hero');
+  for (let i = 0; i < n; i++) {
+    const s = mk('star'), a = Math.random() * 6.283, r = 160 + Math.random() * Math.min(innerWidth, innerHeight) * .45;
+    s.style.setProperty('--dx', Math.cos(a) * r + 'px'); s.style.setProperty('--dy', Math.sin(a) * r + 'px');
+    s.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg'); s.style.animationDelay = (Math.random() * .5) + 's';
+  }
+  setTimeout(() => box.classList.remove('on'), 3200);
+}
+
+/* ---- concept row ---- */
+$('#ex').onclick = () => say('What did you eat? I ate pizza.');
+const CHIPS = [['Use the question\'s words', 'What did you eat? I ate pizza.'], ['you &rarr; I', 'you. I.'], ['your &rarr; my', 'your. my.']];
+$('#cchips').innerHTML = CHIPS.map((c, i) => `<button class="cchip" type="button" data-i="${i}">${c[0]}</button>`).join('');
+document.querySelectorAll('.cchip').forEach(b => b.onclick = () => say(CHIPS[+b.dataset.i][1]));
+
+/* ---- 10 quiz questions. p = [question word, answer word] pairs painted after a right answer ---- */
+const Q = [
+  { q: 'What is your name?', a: 'My name is Mia.', s: 'Mia.', w: 'My name Mia.', p: [['your', 'My'], ['name', 'name']], h: '질문의 말(name)을 넣어서 문장으로 말해요. your는 my로 바꿔요.' },
+  { q: 'How old are you?', a: 'I am seven years old.', s: 'Seven.', w: 'I seven years old.', p: [['you', 'I'], ['are', 'am'], ['old', 'old']], h: 'are you는 I am으로 바꿔서 말해요.' },
+  { q: 'What color do you like?', a: 'I like blue.', s: 'Blue.', w: 'I likes blue.', p: [['you', 'I'], ['like', 'like']], h: 'I 다음에는 like 그대로 써요.' },
+  { q: 'What do you have?', a: 'I have a dog.', s: 'A dog.', w: 'I has a dog.', p: [['you', 'I'], ['have', 'have']], h: 'I 다음에는 have를 써요.' },
+  { q: 'Where do you live?', a: 'I live in Seoul.', s: 'Seoul.', w: 'I live Seoul.', p: [['you', 'I'], ['live', 'live']], h: '장소 앞에는 in을 붙여요.' },
+  { q: 'What did you eat?', a: 'I ate pizza.', s: 'Pizza.', w: 'I eat pizza yesterday.', p: [['you', 'I'], ['eat', 'ate']], h: 'did ... eat? 으로 물으면 지난 일이라 ate로 대답해요.' },
+  { q: 'Where did you go?', a: 'I went to the park.', s: 'The park.', w: 'I goed to the park.', p: [['you', 'I'], ['go', 'went']], h: 'go의 지난 모양은 went예요.' },
+  { q: 'Who did you play with?', a: 'I played with Tom.', s: 'Tom.', w: 'I play Tom.', p: [['you', 'I'], ['play', 'played'], ['with', 'with']], h: 'did ... play? 는 played로, with도 같이 말해요.' },
+  { q: 'Can you swim?', a: 'Yes, I can swim.', s: 'Yes.', w: 'Yes, I swim can.', p: [['you', 'I'], ['Can', 'can'], ['swim', 'swim']], h: 'Yes, I can 다음에 질문의 말(swim)을 붙여요.' },
+  { q: 'Why are you happy?', a: 'I am happy because I got a gift.', s: 'Because.', w: 'I happy because gift.', p: [['you', 'I'], ['are', 'am'], ['happy', 'happy']], h: 'Why로 물으면 because 다음에 이유를 문장으로 말해요.' },
+];
+const LV = i => i < 4 ? 1 : i < 8 ? 2 : 3;
+const LV_START = [0, 4, 8];
+
+/* paint matching words of the question (side 0) or the answer (side 1) in pair colors */
+function paint(text, side, pairs) {
+  const used = new Set();
+  return text.split(' ').map(tok => {
+    const w = tok.replace(/[.,?!]/g, '').toLowerCase();
+    const j = pairs.findIndex((p, k) => !used.has(k) && p[side].toLowerCase() === w);
+    if (j < 0) return tok;
+    used.add(j); return `<span class="pc${j}">${tok}</span>`;
+  }).join(' ');
+}
+
+const card = $('#card');
+const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+function setPhase(n) { document.querySelectorAll('#phases span').forEach((s, i) => s.classList.toggle('on', i === n)); }
+const dots = (n, qi) => Array.from({ length: n }, (_, i) => `<i class="${i < qi ? 'done' : i === qi ? 'now' : ''}"></i>`).join('');
+
+/* ---- Part 1: Quiz ---- */
+function startQuiz() {
+  setPhase(0);
+  card.innerHTML = '<div class="notice" hidden></div><div class="qtop"><span class="lvl"></span><div class="progress"><span class="cnt"></span></div></div><button class="bubq" type="button" aria-label="Hear the question"></button><div class="choices"></div><div class="msg" aria-live="polite"></div><div class="result" hidden></div>';
+  const q$ = s => card.querySelector(s);
+  let qi = 0, firstTry = 0, missed = false, locked = true;
+  function show() {
+    const q = Q[qi]; missed = false;
+    q$('.lvl').textContent = 'Level ' + LV(qi);
+    q$('.progress').innerHTML = dots(Q.length, qi) + `<span class="cnt">${qi + 1} / ${Q.length}</span>`;
+    const m = q$('.msg'); m.textContent = ''; m.className = 'msg';
+    const b = q$('.bubq'); b.textContent = q.q; b.onclick = () => say(q.q);
+    q$('.choices').innerHTML = shuffle([[q.s, 0], [q.a, 1], [q.w, 0]]).map(o => `<button class="choice" type="button" data-ok="${o[1]}">${o[0]}</button>`).join('');
+    card.querySelectorAll('.choice').forEach(c => c.onclick = () => pick(c, q));
+    if (LV_START.includes(qi)) {
+      locked = true; const n = q$('.notice'); n.textContent = 'Level ' + LV(qi) + '!'; n.hidden = false;
+      setTimeout(() => { n.hidden = true; locked = false; }, 1000);
+    } else locked = false;
+  }
+  function pick(btn, q) {
+    if (locked) return;
+    const m = q$('.msg');
+    if (btn.dataset.ok === '1') {
+      locked = true; if (!missed) firstTry++;
+      btn.classList.add('good'); btn.innerHTML = paint(q.a, 1, q.p); q$('.bubq').innerHTML = paint(q.q, 0, q.p);
+      m.className = 'msg good'; m.textContent = '맞았어요!';
+      say(q.a); qi++; setTimeout(() => qi < Q.length ? show() : finish(), 1800);
+    } else {
+      missed = true; btn.classList.add('bad'); btn.disabled = true;
+      m.className = 'msg bad'; m.textContent = q.h;
+    }
+  }
+  function finish() {
+    q$('.progress').innerHTML = dots(Q.length, Q.length); q$('.bubq').hidden = true; q$('.choices').innerHTML = ''; q$('.msg').textContent = '';
+    const r = q$('.result'); r.hidden = false;
+    r.innerHTML = `<div class="score">${firstTry} / ${Q.length}</div><p>한 번에 맞힌 개수예요. 끝까지 해냈어요!</p><div class="row"><button class="btn" type="button" id="go-build">Next: Build it!</button><button class="btn alt" type="button" id="again">다시 하기</button></div>`;
+    $('#go-build').onclick = startBuild;
+    $('#again').onclick = startQuiz;
+    starBurst(firstTry === Q.length ? 24 : 10);
+    earnStar('full', 'full:quiz');
+  }
+  show();
+}
+
+/* ---- Part 2: Build (tap a chip then a slot, or drag) ---- */
+const BUILD = [
+  { q: 'What do you like?', a: ['I', 'like', 'apples.'], x: ['likes'] },
+  { q: 'Where is your bag?', a: ['My', 'bag', 'is', 'on', 'the', 'desk.'], x: ['are'] },
+  { q: 'What did you see?', a: ['I', 'saw', 'a', 'big', 'fish.'], x: ['see'] },
+  { q: 'Who is your friend?', a: ['My', 'friend', 'is', 'Tom.'], x: ['am'] },
+  { q: 'What do you do after school?', a: ['I', 'play', 'soccer', 'after', 'school.'], x: ['plays'] },
+];
+function startBuild() {
+  setPhase(1);
+  const root = card;
+  const all = s => root.querySelectorAll(s), b$ = s => root.querySelector(s);
+  const slotAt = e => document.elementsFromPoint(e.clientX, e.clientY).find(el => el.classList && el.classList.contains('slot') && root.contains(el));
+  let idx = 0, filled = 0, sel = null, dragged = false;
+  function build() {
+    const it = BUILD[idx]; filled = 0; sel = null;
+    root.innerHTML = `<div class="qtop"><span class="lvl">Build</span><div class="progress">${dots(BUILD.length, idx)}<span class="cnt">${idx + 1} / ${BUILD.length}</span></div></div><button class="bubq" type="button" aria-label="Hear the question">${it.q}</button><div class="slots">${it.a.map((_, i) => `<span class="slot" tabindex="0" role="button" aria-label="칸 ${i + 1}" data-i="${i}"></span>`).join('')}</div><div class="bank">${shuffle(it.a.concat(it.x)).map(w => `<button class="chip" type="button" data-w="${w}">${w}</button>`).join('')}</div><div class="msg" aria-live="polite">낱말을 눌러서 칸에 놓아요. 끌어도 돼요.</div><div class="result" hidden></div>`;
+    b$('.bubq').onclick = () => say(it.q);
+    all('.slot').forEach(s => {
+      s.onclick = () => sel && place(sel, s);
+      s.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && sel) { e.preventDefault(); place(sel, s); } };
+    });
+    all('.chip').forEach(wire);
+  }
+  function wire(chip) {
+    let x0, y0, down = false, moving = false;
+    chip.onpointerdown = e => { if (chip.disabled) return; down = true; moving = false; x0 = e.clientX; y0 = e.clientY; chip.setPointerCapture(e.pointerId); };
+    chip.onpointermove = e => {
+      if (!down) return;
+      const dx = e.clientX - x0, dy = e.clientY - y0;
+      if (!moving && Math.hypot(dx, dy) > 8) { moving = true; chip.classList.add('drag'); }
+      if (moving) {
+        chip.style.transform = `translate(${dx}px,${dy}px)`;
+        all('.slot').forEach(s => s.classList.remove('over'));
+        const t = slotAt(e); if (t && !t.classList.contains('ok')) t.classList.add('over');
+      }
+    };
+    chip.onpointerup = e => {
+      if (!down) return; down = false;
+      if (moving) {
+        dragged = true; setTimeout(() => dragged = false, 0);
+        const t = slotAt(e);
+        chip.classList.remove('drag'); chip.style.transform = '';
+        all('.slot').forEach(s => s.classList.remove('over'));
+        if (t && !t.classList.contains('ok')) place(chip, t);
+      }
+    };
+    chip.onpointercancel = () => { down = false; chip.classList.remove('drag'); chip.style.transform = ''; };
+    chip.onclick = () => {
+      if (dragged) return;
+      all('.chip').forEach(c => c.classList.remove('sel'));
+      sel = sel === chip ? null : chip; if (sel) chip.classList.add('sel');
+    };
+  }
+  function place(chip, slot) {
+    if (slot.classList.contains('ok')) return;
+    const it = BUILD[idx], m = b$('.msg');
+    if (it.a[+slot.dataset.i] === chip.dataset.w) {
+      slot.textContent = chip.dataset.w; slot.classList.add('ok');
+      chip.disabled = true; chip.classList.remove('sel'); sel = null; filled++;
+      m.className = 'msg good'; m.textContent = '좋아요!';
+      if (filled === it.a.length) {
+        say(it.a.join(' '));
+        if (idx < BUILD.length - 1) { m.textContent = '온문장을 만들었어요!'; starBurst(6); setTimeout(() => { idx++; build(); }, 1800); }
+        else {
+          m.textContent = '모두 만들었어요! 별이 나와요!'; starBurst(36); earnStar('full', 'full:build');
+          const r = b$('.result'); r.hidden = false;
+          r.innerHTML = '<div class="row"><button class="btn" type="button" id="again-b">다시 하기</button><button class="btn alt" type="button" id="to-quiz">Quiz again</button></div>';
+          $('#again-b').onclick = startBuild; $('#to-quiz').onclick = startQuiz;
+        }
+      }
+    } else {
+      slot.classList.add('no'); setTimeout(() => slot.classList.remove('no'), 450);
+      m.className = 'msg bad'; m.textContent = '질문의 낱말을 넣어서, 말하는 순서대로 놓아요.';
+    }
+  }
+  build();
+}
+
+startQuiz();
+</script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammar Island 13: Past Words for My Diary</title>
+<style>
+/* Hallmark · genre: modern-minimal · theme: custom */
+:root {
+  --color-bg: #fffaf0;
+  --color-card: #ffffff;
+  --color-ink: #26303b;
+  --color-sub: #5b6672;
+  --color-line: #e6dcc8;
+  --color-good: #1f9d55;
+  --color-good-soft: #dcf5e6;
+  --color-bad: #d6453d;
+  --color-star: #ffc81e;
+  --color-white: #ffffff;
+  --color-paper: #f3efe4;
+  --color-shadow: rgba(38, 48, 59, .3);
+  --color-chg: #c4560a;  --color-chg-soft: #ffeadb;
+  --color-ed: #2f6fe4;   --color-ed-soft: #e3edff;
+  --font-body: "Segoe UI", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --radius: 22px;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--color-bg); color: var(--color-ink); font-family: var(--font-body); font-size: 20px; line-height: 1.4; }
+main { max-width: 880px; margin: 0 auto; padding: 16px 20px 60px; }
+h1 { font-size: clamp(30px, 6vw, 44px); margin: 10px 0 2px; line-height: 1.15; }
+p { margin: 4px 0; }
+.sub { color: var(--color-sub); }
+button { font: inherit; cursor: pointer; border: 0; color: inherit; }
+button:focus-visible, a:focus-visible, .slot:focus-visible { outline: 4px solid var(--color-ink); outline-offset: 3px; }
+.btn { background: var(--color-ink); color: var(--color-white); border-radius: 999px; padding: 10px 22px; min-height: 48px; font-weight: 700; }
+.btn.alt { background: var(--color-card); color: var(--color-ink); border: 2px solid var(--color-ink); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+a.navlink { text-decoration: none; display: inline-flex; align-items: center; margin-top: 4px; }
+
+/* ---- flip cards ---- */
+.fhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; }
+.fhead b { font-size: 22px; }
+.flips { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; margin-top: 8px; }
+.flips[hidden] { display: none; }
+.fc { position: relative; background: var(--color-card); border: 3px solid var(--color-k); border-radius: 14px; min-height: 56px; padding: 4px 4px 2px; text-align: center; color: var(--color-ink); }
+.fc .w { display: block; font-size: 24px; font-weight: 800; line-height: 1.15; }
+.fc small { display: block; font-size: 12px; font-weight: 700; color: var(--color-k); line-height: 1.1; }
+.fc.back { background: var(--color-soft); }
+.fc.back .w { color: var(--color-k); }
+.fc.chg { --color-k: var(--color-chg); --color-soft: var(--color-chg-soft); }
+.fc.ed { --color-k: var(--color-ed); --color-soft: var(--color-ed-soft); }
+
+/* ---- steps ---- */
+.steps { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.steps span { font-weight: 800; font-size: 18px; border: 2px solid var(--color-line); border-radius: 999px; padding: 6px 16px; color: var(--color-sub); }
+.steps span.on { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-white); }
+
+/* ---- question card ---- */
+.card { position: relative; background: var(--color-card); border: 2px solid var(--color-line); border-radius: var(--radius); padding: 18px; margin-top: 10px; }
+.card[hidden] { display: none; }
+.qtop { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.lvl { font-weight: 800; font-size: 20px; background: var(--color-ink); color: var(--color-white); border-radius: 999px; padding: 2px 16px; }
+.cnt { font-weight: 700; color: var(--color-sub); }
+.progress { display: flex; gap: 5px; flex-wrap: wrap; }
+.progress i { width: 14px; height: 14px; border-radius: 50%; background: var(--color-line); display: block; }
+.progress i.now { background: var(--color-ink); }
+.progress i.done { background: var(--color-good); }
+.qask { text-align: center; font-size: 20px; font-weight: 700; color: var(--color-sub); margin: 10px 0 0; }
+.qsent { font-size: clamp(28px, 5.5vw, 40px); font-weight: 800; text-align: center; margin: 8px 0 12px; line-height: 1.5; }
+.blank { display: inline-block; min-width: 3.4ch; border-bottom: 5px solid var(--color-ink); color: var(--color-good); }
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.choice { background: var(--color-card); border: 4px solid var(--color-ink); border-radius: var(--radius); padding: 8px 4px; min-height: 76px; font-size: clamp(24px, 5vw, 34px); font-weight: 800; }
+.choice:hover { background: var(--color-paper); }
+.choice.good { background: var(--color-good-soft); border-color: var(--color-good); color: var(--color-good); }
+.choice.bad { border-color: var(--color-bad); animation: shake .4s; opacity: .45; }
+@keyframes shake { 25% { transform: translateX(-9px); } 75% { transform: translateX(9px); } }
+.msg { text-align: center; min-height: 56px; font-size: 20px; font-weight: 700; margin-top: 8px; }
+.msg.good { color: var(--color-good); } .msg.bad { color: var(--color-bad); }
+.notice { position: absolute; inset: 0; z-index: 5; background: var(--color-card); border-radius: var(--radius); display: grid; place-items: center; font-size: clamp(40px, 9vw, 64px); font-weight: 800; }
+.notice[hidden] { display: none; }
+.result { text-align: center; padding: 20px 0; }
+.result[hidden] { display: none; }
+.result .score { font-size: 56px; font-weight: 800; }
+.result .row { justify-content: center; margin-top: 10px; }
+
+/* ---- diary build ---- */
+.bank { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; padding: 14px; border-radius: var(--radius); background: var(--color-paper); border: 2px dashed var(--color-sub); min-height: 76px; }
+.chip { background: var(--color-card); border: 3px solid var(--color-ink); border-radius: 16px; padding: 6px 16px; min-height: 52px; font-size: clamp(22px, 4.5vw, 28px); font-weight: 800; touch-action: none; user-select: none; -webkit-user-select: none; }
+.chip.sel { background: var(--color-star); }
+.chip.drag { position: relative; z-index: 20; box-shadow: 0 10px 18px var(--color-shadow); cursor: grabbing; }
+.chip:disabled { opacity: .25; cursor: default; }
+.slots { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 12px 0; }
+.slot { min-width: 100px; min-height: 58px; border: 3px dashed var(--color-sub); border-radius: 14px; display: inline-grid; place-items: center; padding: 0 12px; background: var(--color-card); font-size: clamp(22px, 4.5vw, 28px); font-weight: 800; }
+.slot.over { border-color: var(--color-ink); background: var(--color-star); }
+.slot.ok { border: 3px solid var(--color-good); background: var(--color-good-soft); color: var(--color-good); }
+.slot.no { border-color: var(--color-bad); animation: shake .4s; }
+
+/* ---- star burst ---- */
+#stars { position: fixed; inset: 0; z-index: 50; pointer-events: none; display: none; overflow: hidden; }
+#stars.on { display: block; }
+.star { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; color: var(--color-star); animation: fly 2.2s ease-out forwards; }
+.star.hero { width: 220px; height: 220px; margin: -110px 0 0 -110px; animation: pop 2.6s ease-out forwards; }
+@keyframes fly { 0% { transform: translate(0,0) scale(.2) rotate(0); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(var(--rot)); opacity: 0; } }
+@keyframes pop { 0% { transform: scale(0) rotate(-40deg); } 30% { transform: scale(1.2) rotate(8deg); } 55% { transform: scale(1) rotate(0); } 85% { opacity: 1; } 100% { transform: scale(1) rotate(0); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .choice.bad, .slot.no { animation: none; }
+  .star { animation-duration: .01s; animation-delay: 1.8s; }
+}
+#hs-toast { position: fixed; left: 50%; bottom: 8%; transform: translateX(-50%); z-index: 90; background: var(--color-ink); color: var(--color-white); border-radius: 999px; padding: 10px 24px; font-weight: 800; font-size: 20px; text-align: center; display: none; max-width: 92vw; }
+#hs-toast.on { display: block; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.4 5.7 21.1l1.5-7.1L1.8 9.2 9 8.4z" fill="currentColor" stroke="#e0a000" stroke-width="1" stroke-linejoin="round"/></symbol>
+</svg>
+
+<main>
+  <a class="btn alt navlink" href="index.html">&#9664; Grammar Island</a>
+  <h1>Past Words for My Diary</h1>
+  <div class="row"><p class="sub">A diary tells what happened. Use past words.</p><button class="btn alt" id="hear-all" type="button">소리 듣기 켜짐</button></div>
+
+  <div class="fhead"><b>Flip cards</b><button class="btn alt" id="ftoggle" type="button" aria-expanded="true">카드 접기</button></div>
+  <div class="flips" id="flips"></div>
+
+  <div class="steps"><span id="st1" class="on">Part 1 Quiz</span><span id="st2">Part 2 Diary lines</span></div>
+
+  <div class="card" id="quiz"></div>
+  <div class="card" id="build" hidden></div>
+</main>
+<div id="stars" aria-hidden="true"></div>
+<script>
+
+/* ---- 별 쌓기: 연습을 끝내면 별이 기기에 저장되고, 별 달력 페이지가 읽어요 ---- */
+const HS_KEY = 'hensieStars';
+const hsFmt = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function hsToast(t) {
+  let e = document.getElementById('hs-toast');
+  if (!e) { e = document.createElement('div'); e.id = 'hs-toast'; e.setAttribute('role', 'status'); document.body.appendChild(e); }
+  e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 3800);
+}
+function earnStar(game, unit) {
+  let all = {}; try { all = JSON.parse(localStorage.getItem(HS_KEY) || '{}'); } catch (e) { all = {}; }
+  const now = new Date(), k = hsFmt(now), list = all[k] = all[k] || [];
+  if (list.some(x => x.u === unit)) { hsToast('You already got this star today'); return false; } // 같은 연습은 하루에 별 1개
+  const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+  const week = Array.from({ length: 7 }, (_, i) => hsFmt(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i)));
+  const wasFull = week.every(x => (all[x] || []).length > 0);
+  list.push({ u: unit, g: game });
+  try { localStorage.setItem(HS_KEY, JSON.stringify(all)); } catch (e) { return false; }
+  const full = week.every(x => (all[x] || []).length > 0);
+  hsToast(!wasFull && full ? '+1 Star! A star every day this week. Big star waiting in Star Calendar!' : '+1 Star! See it in Star Calendar');
+  return true;
+}
+const $ = s => document.querySelector(s);
+const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+let hearing = true;
+function say(t) {
+  if (!hearing || !('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 0.8;
+  speechSynthesis.speak(u);
+}
+$('#hear-all').onclick = e => { hearing = !hearing; e.target.textContent = hearing ? '소리 듣기 켜짐' : '소리 듣기 꺼짐'; };
+
+function starBurst(n) {
+  const box = $('#stars'); box.innerHTML = ''; box.classList.add('on');
+  const mk = cls => { const d = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); d.setAttribute('viewBox', '0 0 24 24'); d.setAttribute('class', cls); d.innerHTML = '<use href="#star"/>'; box.appendChild(d); return d; };
+  mk('star hero');
+  for (let i = 0; i < n; i++) {
+    const s = mk('star'), a = Math.random() * 6.283, r = 160 + Math.random() * Math.min(innerWidth, innerHeight) * .45;
+    s.style.setProperty('--dx', Math.cos(a) * r + 'px'); s.style.setProperty('--dy', Math.sin(a) * r + 'px');
+    s.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg'); s.style.animationDelay = (Math.random() * .5) + 's';
+  }
+  setTimeout(() => box.classList.remove('on'), 3200);
+}
+
+/* ---- flip cards: now -> past (first 16 change shape, last 4 take -ed) ---- */
+const FL = 'go>went eat>ate see>saw have>had do>did make>made get>got come>came run>ran swim>swam sing>sang drink>drank read>read buy>bought take>took give>gave play>played watch>watched jump>jumped visit>visited'.split(' ').map(s => s.split('>'));
+$('#flips').innerHTML = FL.map((p, i) => `<button type="button" class="fc ${i < 16 ? 'chg' : 'ed'}" data-i="${i}"><span class="w">${p[0]}</span><small>${i < 16 ? 'changes!' : '+ed'}</small></button>`).join('');
+document.querySelectorAll('.fc').forEach(b => b.onclick = () => {
+  const p = FL[+b.dataset.i], back = b.classList.toggle('back');
+  b.querySelector('.w').textContent = back ? p[1] : p[0];
+  if (back) say(p[1]);
+});
+$('#ftoggle').onclick = e => {
+  const open = $('#flips').hidden; $('#flips').hidden = !open;
+  e.target.textContent = open ? '카드 접기' : '카드 펼치기'; e.target.setAttribute('aria-expanded', open);
+};
+
+/* ---- Part 1 quiz: [sentence, right, wrong -ed, now, hint] ---- */
+const Q = [
+  ['Yesterday, I ___ to the zoo.', 'went', 'goed', 'go', 'go의 지난 모양은 went예요.'],
+  ['I ___ a big lion.', 'saw', 'seed', 'see', 'see의 지난 모양은 saw예요.'],
+  ['We ___ ice cream.', 'ate', 'eated', 'eat', 'eat의 지난 모양은 ate예요.'],
+  ['I ___ soccer with Dad.', 'played', 'plaied', 'play', 'play는 -ed만 붙여요: played'],
+  ['Mom ___ a cake.', 'made', 'maked', 'make', 'make의 지난 모양은 made예요.'],
+  ['I ___ a new book.', 'read', 'readed', 'reads', "read는 모양이 같고 소리만 '레드'로 바뀌어요."],
+  ['We ___ in the pool.', 'swam', 'swimmed', 'swim', 'swim의 지난 모양은 swam이에요.'],
+  ['I ___ a gift from Grandma.', 'got', 'getted', 'get', 'get의 지난 모양은 got이에요.'],
+  ['My friend ___ to my house.', 'came', 'comed', 'come', 'come의 지난 모양은 came이에요.'],
+  ['I ___ cartoons on TV.', 'watched', 'watchd', 'watch', 'watch는 -ed를 붙여요: watched'],
+  ['We ___ a song together.', 'sang', 'singed', 'sing', 'sing의 지난 모양은 sang이에요.'],
+  ['I ___ apple juice.', 'drank', 'drinked', 'drink', 'drink의 지난 모양은 drank예요.'],
+  ['Dad ___ me a toy car.', 'bought', 'buyed', 'buy', 'buy의 지난 모양은 bought예요.'],
+  ['I ___ my homework.', 'did', 'doed', 'do', 'do의 지난 모양은 did예요.'],
+  ["I didn't ___ my vegetables.", 'eat', 'ate', 'eated', "didn't 다음에는 지금 모양(eat)을 써요."],
+];
+const root = $('#quiz');
+root.innerHTML = '<div class="notice" hidden></div><div class="qtop"><span class="lvl"></span><span class="cnt"></span><div class="progress"></div></div><div class="body"></div><div class="msg" aria-live="polite"></div><div class="result" hidden></div>';
+const q$ = s => root.querySelector(s);
+let qi = 0, firstTry = 0, missed = false, locked = true;
+const drawProg = () => q$('.progress').innerHTML = Q.map((_, i) => `<i class="${i < qi ? 'done' : i === qi ? 'now' : ''}"></i>`).join('');
+function show() {
+  const q = Q[qi]; missed = false;
+  const lv = Math.floor(qi / 5) + 1;
+  q$('.lvl').textContent = 'Level ' + lv; q$('.cnt').textContent = `${Math.min(qi + 1, Q.length)} / ${Q.length}`;
+  drawProg(); const m = q$('.msg'); m.textContent = ''; m.className = 'msg';
+  if (qi % 5 === 0) {
+    locked = true; const n = q$('.notice'); n.textContent = `Level ${lv}!`; n.hidden = false;
+    setTimeout(() => { n.hidden = true; locked = false; }, 1000);
+  } else locked = false;
+  q$('.body').innerHTML = `<p class="qask">Pick the word for the diary.</p><div class="qsent">${q[0].replace('___', '<span class="blank">&nbsp;</span>')}</div><div class="choices">${shuffle([q[1], q[2], q[3]]).map(o => `<button class="choice" type="button">${o}</button>`).join('')}</div>`;
+  root.querySelectorAll('.choice').forEach(b => b.onclick = () => pick(b, q));
+}
+function pick(btn, q) {
+  if (locked) return;
+  const m = q$('.msg');
+  if (btn.textContent === q[1]) {
+    locked = true; if (!missed) firstTry++;
+    btn.classList.add('good'); q$('.blank').textContent = q[1];
+    m.className = 'msg good'; m.textContent = '맞았어요!';
+    say(q[0].replace('___', q[1])); qi++; setTimeout(() => qi < Q.length ? show() : finish(), 1800);
+  } else {
+    missed = true; btn.classList.add('bad'); btn.disabled = true;
+    m.className = 'msg bad'; m.textContent = q[4];
+  }
+}
+function finish() {
+  drawProg(); q$('.body').innerHTML = ''; q$('.msg').textContent = ''; q$('.cnt').textContent = `${Q.length} / ${Q.length}`;
+  const r = q$('.result'); r.hidden = false;
+  r.innerHTML = `<div class="score">${firstTry} / ${Q.length}</div><p>한 번에 맞힌 개수예요. 끝까지 해냈어요!</p><div class="row"><button class="btn alt" type="button" id="again1">다시 하기</button><button class="btn" type="button" id="next1">Next: Write diary lines!</button></div>`;
+  $('#again1').onclick = () => { qi = 0; firstTry = 0; r.hidden = true; show(); };
+  $('#next1').onclick = () => { root.hidden = true; $('#build').hidden = false; $('#st1').classList.remove('on'); $('#st2').classList.add('on'); buildStart(); };
+  starBurst(firstTry === Q.length ? 24 : 10);
+  earnStar('past', 'past:quiz');
+}
+show();
+
+/* ---- Part 2: put word pieces in order (tap a piece, tap a box; or drag) ---- */
+const B = [
+  { a: ['Yesterday,', 'I', 'went', 'to the park.'], x: ['go'] },
+  { a: ['Last night,', 'I', 'ate', 'spaghetti.'], x: ['eat'] },
+  { a: ['This morning,', 'I', 'saw', 'a rainbow.'], x: ['see'] },
+  { a: ['On Sunday,', 'we', 'visited', 'Grandma.'], x: ['visit'] },
+  { a: ['After school,', 'I', 'played', 'with Tom.'], x: ['play'] },
+];
+const broot = $('#build');
+const all = s => broot.querySelectorAll(s), b$ = s => broot.querySelector(s);
+const slotAt = e => document.elementsFromPoint(e.clientX, e.clientY).find(el => el.classList && el.classList.contains('slot') && broot.contains(el));
+let bi = 0, filled = 0, sel = null, dragged = false;
+function buildStart() { bi = 0; build(); }
+function build() {
+  const it = B[bi]; filled = 0; sel = null;
+  broot.innerHTML = `<div class="qtop"><span class="lvl">Diary line</span><span class="cnt">${bi + 1} / ${B.length}</span><div class="progress">${B.map((_, i) => `<i class="${i < bi ? 'done' : i === bi ? 'now' : ''}"></i>`).join('')}</div></div><p class="qask">Tap a word, then tap a box. Or drag it.</p><div class="slots">${it.a.map((_, i) => `<span class="slot" tabindex="0" role="button" aria-label="칸 ${i + 1}" data-i="${i}"></span>`).join('')}</div><div class="bank">${shuffle(it.a.concat(it.x)).map(w => `<button class="chip" type="button" data-w="${w}">${w}</button>`).join('')}</div><div class="msg" aria-live="polite"></div>`;
+  all('.slot').forEach(s => {
+    s.onclick = () => sel && place(sel, s);
+    s.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && sel) { e.preventDefault(); place(sel, s); } };
+  });
+  all('.chip').forEach(wire);
+}
+function wire(chip) {
+  let x0, y0, down = false, moving = false;
+  chip.onpointerdown = e => { if (chip.disabled) return; down = true; moving = false; x0 = e.clientX; y0 = e.clientY; chip.setPointerCapture(e.pointerId); };
+  chip.onpointermove = e => {
+    if (!down) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0;
+    if (!moving && Math.hypot(dx, dy) > 8) { moving = true; chip.classList.add('drag'); }
+    if (moving) {
+      chip.style.transform = `translate(${dx}px,${dy}px)`;
+      all('.slot').forEach(s => s.classList.remove('over'));
+      const t = slotAt(e); if (t && !t.classList.contains('ok')) t.classList.add('over');
+    }
+  };
+  chip.onpointerup = e => {
+    if (!down) return; down = false;
+    if (moving) {
+      dragged = true; setTimeout(() => dragged = false, 0);
+      const t = slotAt(e);
+      chip.classList.remove('drag'); chip.style.transform = '';
+      all('.slot').forEach(s => s.classList.remove('over'));
+      if (t && !t.classList.contains('ok')) place(chip, t);
+    }
+  };
+  chip.onpointercancel = () => { down = false; chip.classList.remove('drag'); chip.style.transform = ''; };
+  chip.onclick = () => {
+    if (dragged) return;
+    all('.chip').forEach(c => c.classList.remove('sel'));
+    sel = sel === chip ? null : chip; if (sel) chip.classList.add('sel');
+  };
+}
+function place(chip, slot) {
+  if (slot.classList.contains('ok')) return;
+  const it = B[bi], m = b$('.msg');
+  if (it.a[+slot.dataset.i] === chip.dataset.w) {
+    slot.textContent = chip.dataset.w; slot.classList.add('ok');
+    chip.disabled = true; chip.classList.remove('sel'); sel = null; filled++;
+    m.className = 'msg good'; m.textContent = '좋아요!';
+    if (filled === it.a.length) {
+      say(it.a.join(' '));
+      if (bi < B.length - 1) { m.textContent = '일기 한 줄을 만들었어요!'; starBurst(6); setTimeout(() => { bi++; build(); }, 1800); }
+      else {
+        m.textContent = '모두 만들었어요! 별이 나와요!'; starBurst(36); earnStar('past', 'past:build');
+        m.insertAdjacentHTML('afterend', '<div class="row" style="justify-content:center"><button class="btn" type="button" id="again2">다시 하기</button></div>');
+        $('#again2').onclick = buildStart;
+      }
+    }
+  } else {
+    slot.classList.add('no'); setTimeout(() => slot.classList.remove('no'), 450);
+    m.className = 'msg bad'; m.textContent = '때, 누가, 한 일, 어디서 순서예요. 한 일은 지난 모양이에요.';
+  }
+}
+</script>
+</body>
+</html>

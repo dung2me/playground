@@ -29,81 +29,101 @@
   --radius: 22px;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { overflow-x: clip; }
 body { margin: 0; background: var(--color-bg); color: var(--color-ink); font-family: var(--font-body); font-size: 20px; line-height: 1.5; }
-main { max-width: 900px; margin: 0 auto; padding: 24px 20px 80px; }
-h1 { font-size: clamp(30px, 6vw, 44px); margin: 12px 0 6px; line-height: 1.15; }
-h2 { font-size: clamp(24px, 4.5vw, 30px); margin: 52px 0 8px; }
+main { max-width: 900px; margin: 0 auto; padding: 16px 20px 60px; }
+h1 { font-size: clamp(30px, 6vw, 44px); margin: 8px 0 10px; line-height: 1.15; }
 p { margin: 6px 0; }
 .sub { color: var(--color-sub); }
-.card { background: var(--color-card); border: 2px solid var(--color-line); border-radius: var(--radius); padding: 22px; margin-top: 16px; }
+.card { background: var(--color-card); border: 2px solid var(--color-line); border-radius: var(--radius); padding: 18px 22px 22px; margin-top: 8px; }
 button { font: inherit; cursor: pointer; border: 0; color: inherit; }
 button:focus-visible, a:focus-visible { outline: 4px solid var(--color-ink); outline-offset: 3px; }
-.btn { background: var(--color-ink); color: var(--color-white); border-radius: 999px; padding: 10px 22px; font-weight: 700; transition: transform .15s; }
+.btn { background: var(--color-ink); color: var(--color-white); border-radius: 999px; padding: 10px 22px; min-height: 48px; font-weight: 700; transition: transform .15s; }
 .btn:hover { transform: translateY(-2px); }
 .btn.alt { background: var(--color-card); color: var(--color-ink); border: 2px solid var(--color-ink); }
+.btn.mini { font-size: 16px; padding: 6px 16px; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-a.navlink { text-decoration: none; display: inline-block; margin-top: 8px; }
-b.cap { color: var(--color-cap); font-weight: 800; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+a.navlink { text-decoration: none; display: inline-flex; align-items: center; }
 span.sm { color: var(--color-small); font-weight: 800; }
 
-/* ---- 1. 규칙 카드 ---- */
-.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 16px; }
-.rule { background: var(--color-card); border: 3px solid var(--color-cap); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 6px; }
-.rule.small { border-color: var(--color-small); background: var(--color-small-soft); }
-.rule h3 { margin: 0; font-size: 24px; line-height: 1.2; }
-.rule .num { color: var(--color-sub); font-size: 17px; }
-.rule .ko { font-size: 18px; color: var(--color-sub); }
-.rule .ex { font-size: 24px; font-weight: 700; background: var(--color-cap-soft); border-radius: 14px; padding: 8px 12px; }
-.rule.small .ex { background: var(--color-card); }
-.rule .row { margin-top: auto; padding-top: 6px; }
-.rule .btn { padding: 8px 18px; font-size: 18px; min-height: 48px; }
+/* ---- 그림 (종류마다 아이콘 하나) ---- */
+.ico { width: 64px; height: 64px; flex: none; display: block; }
+.i-l { fill: none; stroke: var(--color-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.i-b { fill: var(--color-cap-soft); }
+.i-o { fill: var(--color-small-soft); }
+.i-w { fill: var(--color-card); }
+.i-s { fill: var(--color-star); }
+.i-c { stroke: var(--color-cap); }
+.i-m { stroke: var(--color-small); }
 
-/* ---- 2. 연습 ---- */
-.cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
-.cat { background: var(--color-card); border: 3px solid var(--color-line); border-radius: 16px; padding: 10px 8px 8px; text-align: center; font-size: 18px; font-weight: 700; line-height: 1.25; transition: background .15s, border-color .15s; }
-.cat:hover { border-color: var(--color-sub); }
-.cat.on { border-color: var(--color-ink); background: var(--color-paper); }
-.cat .got { display: flex; justify-content: center; gap: 4px; margin-top: 6px; }
-.cat .got svg { width: 20px; height: 20px; color: var(--color-line); }
-.cat .got svg.yes { color: var(--color-star); }
-.levels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
-.level { background: var(--color-card); border: 3px solid var(--color-ink); border-radius: var(--radius); padding: 12px 8px; font-size: 22px; font-weight: 800; line-height: 1.25; }
-.level small { display: block; font-size: 16px; font-weight: 400; color: var(--color-sub); }
+/* ---- 1. 첫 화면: 종류 타일 ---- */
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.tile { background: var(--color-card); border: 3px solid var(--color-line); border-radius: var(--radius); padding: 12px 8px 10px; min-height: 168px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; font-weight: 800; font-size: 20px; line-height: 1.2; transition: background .15s, border-color .15s; }
+.tile:hover { border-color: var(--color-ink); background: var(--color-paper); }
+.tile .ico { width: 76px; height: 76px; }
+.tile.small { border-color: var(--color-small); background: var(--color-small-soft); }
+.tile.mix { grid-column: 1 / -1; flex-direction: row; min-height: 100px; gap: 18px; border-color: var(--color-ink); }
+.tile .got { display: flex; justify-content: center; gap: 4px; }
+.tile .got svg { width: 24px; height: 24px; color: var(--color-line); }
+.tile .got svg.yes { color: var(--color-star); }
+
+/* ---- 2. 수업 카드 ---- */
+.lbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.lvs { display: flex; gap: 8px; }
+.level { background: var(--color-card); border: 3px solid var(--color-ink); border-radius: 999px; padding: 6px 18px; min-height: 48px; font-size: 18px; font-weight: 800; }
 .level[aria-pressed="true"] { background: var(--color-ink); color: var(--color-white); }
-.level[aria-pressed="true"] small { color: var(--color-paper); }
+.lhead { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+.lhead .rule { margin: 0; font-size: 22px; font-weight: 800; line-height: 1.3; }
+.exbox { margin-top: 10px; background: var(--color-cap-soft); border-radius: 18px; padding: 10px 14px 12px; }
+.exbox.small { background: var(--color-small-soft); }
+.exmsg { min-height: 30px; font-size: 18px; font-weight: 700; color: var(--color-sub); margin: 0; }
+.exmsg.pop { color: var(--color-small); }
+.exwords { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 2px; }
+.ew { background: var(--color-card); border: 3px solid var(--color-line); border-radius: 14px; padding: 4px 12px; min-height: 52px; font-size: clamp(24px, 5vw, 34px); font-weight: 700; line-height: 1.25; transition: background .15s, border-color .15s; }
+.ew:hover { border-color: var(--color-sub); }
+.ew.sm { color: var(--color-small); font-weight: 800; }
+.ew.ok, .ew.ok:hover { border-color: var(--color-cap); color: var(--color-cap); font-weight: 800; cursor: default; }
+.exbox .go { margin-top: 8px; }
 
-.where { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-.where .now { font-size: 22px; font-weight: 800; }
-.progress { display: flex; gap: 8px; align-items: center; }
-.progress i { width: 22px; height: 22px; border-radius: 50%; background: var(--color-line); display: block; }
+/* 낱말 칸 폭 고정: 작은 글자와 큰 글자를 같은 칸에 겹쳐 두고 색과 굵기만 바꿔요 */
+.sw { display: inline-grid; }
+.sw > span { grid-area: 1 / 1; }
+.sw .up { visibility: hidden; font-weight: 800; }
+.ok .sw .lo, .on .sw .lo { visibility: hidden; }
+.ok .sw .up, .on .sw .up { visibility: visible; }
+
+.progress { display: flex; gap: 8px; align-items: center; justify-content: center; margin: 14px 0 0; }
+.progress i { width: 18px; height: 18px; border-radius: 50%; background: var(--color-line); display: block; }
 .progress i.now { background: var(--color-ink); }
 .progress i.done { background: var(--color-good); }
-.left { font-weight: 700; color: var(--color-sub); }
-.remind { margin-top: 12px; background: var(--color-cap-soft); border-radius: 14px; padding: 10px 14px; font-size: 19px; }
-.remind.small { background: var(--color-small-soft); }
 
-.qsent { font-size: clamp(28px, 6vw, 42px); font-weight: 800; text-align: center; margin: 22px 0 18px; line-height: 1.4; }
-.blank { display: inline-block; min-width: 3.2ch; border-bottom: 5px solid var(--color-ink); color: var(--color-good); }
+.qsent { font-size: clamp(28px, 6vw, 42px); font-weight: 800; text-align: center; margin: 14px 0 14px; line-height: 1.4; }
+.blank { display: inline-grid; min-width: 3.2ch; border-bottom: 5px solid var(--color-ink); color: var(--color-good); vertical-align: bottom; }
+.blank > span { grid-area: 1 / 1; visibility: hidden; text-align: center; }
+.blank.on > span:first-child { visibility: visible; }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.choice { background: var(--color-card); border: 3px solid var(--color-ink); border-radius: var(--radius); padding: 18px 8px; font-size: clamp(24px, 5.4vw, 38px); font-weight: 800; line-height: 1.2; transition: background .15s, border-color .15s; }
+.choice { background: var(--color-card); border: 3px solid var(--color-ink); border-radius: var(--radius); padding: 14px 8px; min-height: 72px; font-size: clamp(24px, 5.4vw, 38px); font-weight: 800; line-height: 1.2; transition: background .15s, border-color .15s; }
 .choice:hover { background: var(--color-paper); }
 .choice.good { background: var(--color-good-soft); border-color: var(--color-good); }
 .choice.bad, .choice.bad:hover { border-color: var(--color-bad); background: var(--color-bad-soft); color: var(--color-sub); }
 
-.task { text-align: center; font-size: 20px; margin-top: 16px; }
-.found { display: flex; justify-content: center; gap: 6px; margin-top: 6px; }
-.found svg { width: 36px; height: 36px; color: var(--color-line); }
+.task { text-align: center; font-size: 19px; margin: 12px 0 0; }
+.found { display: flex; justify-content: center; gap: 6px; margin-top: 4px; }
+.found svg { width: 32px; height: 32px; color: var(--color-line); }
 .found svg.yes { color: var(--color-star); }
-.tapsent { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 18px 0 8px; }
-.tw { background: var(--color-card); border: 3px solid var(--color-line); border-radius: 14px; padding: 6px 14px; font-size: clamp(26px, 5.6vw, 40px); font-weight: 700; line-height: 1.25; min-height: 60px; transition: background .15s, border-color .15s; }
+.tapsent { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 12px 0 4px; }
+.tw { background: var(--color-card); border: 3px solid var(--color-line); border-radius: 14px; padding: 4px 14px; font-size: clamp(26px, 5.6vw, 40px); font-weight: 700; line-height: 1.25; min-height: 60px; transition: background .15s, border-color .15s; }
 .tw:hover { border-color: var(--color-sub); }
 .tw.ok, .tw.ok:hover { border-color: var(--color-good); background: var(--color-good-soft); cursor: default; }
 .tw.no { border-color: var(--color-bad); background: var(--color-bad-soft); }
 .tw.hint { background: var(--color-hint-soft); border-color: var(--color-star); }
 
-.msg { text-align: center; min-height: 36px; font-size: 21px; font-weight: 700; margin-top: 14px; }
+.msg { text-align: center; min-height: 32px; font-size: 21px; font-weight: 700; margin-top: 8px; }
 .msg.good { color: var(--color-good); } .msg.bad { color: var(--color-bad); } .msg.info { color: var(--color-sub); }
+.help { background: var(--color-hint-soft); border-radius: 14px; padding: 10px 14px; margin-top: 6px; font-size: 19px; }
+.help p { margin: 2px 0; }
 .qtools { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 .result { text-align: center; }
 .result .score { font-size: 48px; font-weight: 800; }
@@ -118,8 +138,9 @@ span.sm { color: var(--color-small); font-weight: 800; }
 @keyframes pop { 0% { transform: scale(0) rotate(-40deg); } 30% { transform: scale(1.2) rotate(8deg); } 55% { transform: scale(1) rotate(0); } 85% { opacity: 1; } 100% { transform: scale(1) rotate(0); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .star { animation-duration: .01s; animation-delay: 1.8s; }
-  .btn, .choice, .tw, .cat { transition: none; }
+  .btn, .choice, .tw, .tile, .ew { transition: none; }
 }
+@media (max-width: 520px) { .tiles { gap: 8px; } .tile { font-size: 17px; min-height: 150px; } .tile .ico { width: 60px; height: 60px; } }
 #hs-toast { position: fixed; left: 50%; bottom: 8%; transform: translateX(-50%); z-index: 90; background: var(--color-ink); color: var(--color-white); border-radius: 999px; padding: 10px 24px; font-weight: 800; font-size: 20px; text-align: center; display: none; max-width: 92vw; }
 #hs-toast.on { display: block; }
 </style>
@@ -127,26 +148,31 @@ span.sm { color: var(--color-small); font-weight: 800; }
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="star" viewBox="0 0 24 24"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.4 5.7 21.1l1.5-7.1L1.8 9.2 9 8.4z" fill="currentColor" stroke="#e0a000" stroke-width="1" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-first" viewBox="0 0 64 64"><path class="i-l i-b" d="M8 10H56Q60 10 60 14V40Q60 44 56 44H32L20 56V44H8Q4 44 4 40V14Q4 10 8 10Z"/><path class="i-l i-c" d="M24 36L32 14L40 36M27 29H37"/></symbol>
+  <symbol id="ic-i" viewBox="0 0 64 64"><circle class="i-l i-b" cx="28" cy="14" r="8"/><path class="i-l i-b" d="M10 58V42Q10 30 22 30H34Q46 30 46 42V58Z"/><path class="i-l i-c" d="M60 32L44 44"/><circle class="i-l i-o" cx="40" cy="46" r="3.5"/></symbol>
+  <symbol id="ic-names" viewBox="0 0 64 64"><rect class="i-l i-b" x="6" y="14" width="52" height="40" rx="7"/><circle class="i-l i-w" cx="32" cy="14" r="4"/><path class="i-l i-c" d="M16 32H48M16 42H36"/></symbol>
+  <symbol id="ic-days" viewBox="0 0 64 64"><rect class="i-l i-w" x="10" y="14" width="44" height="42" rx="6"/><path class="i-l i-b" d="M10 26V20Q10 14 16 14H48Q54 14 54 20V26Z"/><path class="i-l" d="M22 8V18M42 8V18"/><circle class="i-l i-o" cx="32" cy="42" r="8"/></symbol>
+  <symbol id="ic-months" viewBox="0 0 64 64"><rect class="i-l i-w" x="20" y="6" width="38" height="36" rx="5"/><rect class="i-l i-w" x="13" y="15" width="38" height="36" rx="5"/><rect class="i-l i-w" x="6" y="24" width="38" height="34" rx="5"/><path class="i-l i-b" d="M6 35V29Q6 24 11 24H39Q44 24 44 29V35Z"/><path class="i-l" d="M16 40H34M16 48H28"/></symbol>
+  <symbol id="ic-holidays" viewBox="0 0 64 64"><rect class="i-l i-b" x="10" y="28" width="44" height="28" rx="4"/><rect class="i-l i-o" x="6" y="20" width="52" height="10" rx="3"/><path class="i-l" d="M32 20V56"/><path class="i-l i-c" d="M32 20C24 4 12 10 22 20M32 20C40 4 52 10 42 20"/></symbol>
+  <symbol id="ic-seasons" viewBox="0 0 64 64"><circle class="i-l i-s" cx="20" cy="20" r="8"/><path class="i-l i-m" d="M20 3V7M20 33V37M3 20H7M33 20H37M8 8L11 11M32 8L29 11M8 32L11 29"/><path class="i-l i-c" d="M44 31V57M33 37.5L55 50.5M55 37.5L33 50.5"/></symbol>
+  <symbol id="ic-countries" viewBox="0 0 64 64"><circle class="i-l i-b" cx="32" cy="32" r="24"/><ellipse class="i-l" cx="32" cy="32" rx="10" ry="24"/><path class="i-l" d="M8 32H56M12 20H52M12 44H52"/></symbol>
+  <symbol id="ic-languages" viewBox="0 0 64 64"><path class="i-l i-b" d="M6 6H36Q40 6 40 10V26Q40 30 36 30H20L12 38V30H6Q2 30 2 26V10Q2 6 6 6Z"/><path class="i-l i-o" d="M28 24H58Q62 24 62 28V44Q62 48 58 48H52V58L42 48H28Q24 48 24 44V28Q24 24 28 24Z"/></symbol>
+  <symbol id="ic-places" viewBox="0 0 64 64"><path class="i-l i-b" d="M26 58L29 26H35L38 58Z"/><ellipse class="i-l i-o" cx="32" cy="22" rx="11" ry="6"/><path class="i-l" d="M32 16V4M16 58H48"/></symbol>
+  <symbol id="ic-titles" viewBox="0 0 64 64"><circle class="i-l i-b" cx="22" cy="16" r="8"/><path class="i-l i-b" d="M6 58V42Q6 30 18 30H26Q38 30 38 42V58Z"/><circle class="i-l i-o" cx="47" cy="26" r="6"/><path class="i-l i-o" d="M38 58V46Q38 38 45 38H49Q58 38 58 46V58Z"/></symbol>
+  <symbol id="ic-books" viewBox="0 0 64 64"><path class="i-l i-w" d="M32 14Q20 8 6 12V50Q20 46 32 52Q44 46 58 50V12Q44 8 32 14Z"/><path class="i-l" d="M32 14V52"/><path class="i-l i-c" d="M12 22Q20 20 26 24M12 32Q20 30 26 34"/><path class="i-l i-m" d="M38 24Q44 20 52 22"/></symbol>
+  <symbol id="ic-mix" viewBox="0 0 64 64"><path class="i-l i-c" d="M6 20H20C32 20 32 44 44 44H54M48 38L54 44L48 50"/><path class="i-l i-m" d="M6 44H20C32 44 32 20 44 20H54M48 14L54 20L48 26"/></symbol>
 </svg>
 
 <main>
-  <a class="btn alt navlink" href="index.html">&#9664; Grammar Island</a>
-  <h1>Capital Letters</h1>
-  <p class="sub">A, B, C 같은 큰 글자(capital letter)는 언제 쓸까요? 크게 쓰는 때 11가지와, 작게 두는 계절까지 모았어요.</p>
-  <div class="row" style="margin-top:12px"><button class="btn alt" id="hear-all" type="button">소리 듣기 켜짐</button></div>
-
-  <h2>1. Capital rules</h2>
-  <p class="sub">카드를 읽고 <b>연습하기</b>를 누르면 그 규칙만 5문제 연습해요.</p>
-  <div class="rules" id="rules"></div>
-
-  <h2 id="practice-title">2. Practice</h2>
-  <p class="sub">종류를 고르고, <b>Basic</b>이나 <b>Advanced</b>를 골라요. 언제든 바꿀 수 있어요. 종류마다 5문제예요.</p>
-  <div class="cats" id="cats"></div>
-  <div class="levels">
-    <button class="level" type="button" data-lv="b" aria-pressed="true">Basic 기본<small>두 개 중에 골라요</small></button>
-    <button class="level" type="button" data-lv="a" aria-pressed="false">Advanced 심화<small>큰 글자가 필요한 말을 모두 눌러요</small></button>
+  <div class="topbar">
+    <a class="btn alt navlink" href="index.html">&#9664; Grammar Island</a>
+    <button class="btn alt mini" id="hear-all" type="button">소리 듣기 켜짐</button>
   </div>
-  <div class="card" id="play"></div>
+  <h1>Capital Letters</h1>
+
+  <section id="home"><div class="tiles" id="tiles"></div></section>
+
+  <section id="lesson" class="card" hidden></section>
 </main>
 <div id="stars" aria-hidden="true"></div>
 
@@ -213,8 +239,8 @@ const CATS = [
   { id: 'names', name: 'Names', ko: '사람과 동물 이름',
     rule: 'Names of people and pets start with a capital.', ruleKo: '사람 이름, 우리 집 강아지나 고양이 이름은 큰 글자로 시작해요. dog, friend처럼 아무나 부르는 말은 작게 써요.',
     ex: 'My dog Max likes Mia.', small: ['dog'], hint: 'dog, cat, friend는 작게. 진짜 이름(Max, Mia)만 크게 써요.',
-    basic: [['My friend is', 'Mia', '.'], ['I play with', 'Tom', '.'], ['Our cat is', 'Coco', '.'], ['This is', 'Leo', '.'], ['My dog', 'Max', 'is fast.']],
-    adv: ['*sam and *lily are friends.', '*my dog is *max.', '*i call my cat *luna.', '*leo has a puppy named *bori.', '*mia gives *tom a book.'] },
+    basic: [['My friend is', 'Mia', '.'], ['I play with', 'Tom', '.'], ['Our cat is', 'Coco', '.'], ['This is', 'Moka', '.'], ['My dog', 'Max', 'is fast.']],
+    adv: ['*sam and *lily are friends.', '*my dog is *max.', '*i call my cat *luna.', '*moka has a puppy named *bori.', '*mia gives *tom a book.'] },
   { id: 'days', name: 'Days of the Week', ko: '요일',
     rule: 'Days of the week start with a capital.', ruleKo: 'Monday부터 Sunday까지 요일 이름은 큰 글자로 시작해요. day, today는 작게 써요.',
     ex: 'See you on Monday. I play today.', small: ['today.'], hint: 'today, day는 작게. 요일 이름(Monday)만 크게 써요.',
@@ -273,30 +299,9 @@ const joinSent = (pre, mid, post) => [pre, mid].filter(Boolean).join(' ') + (/^[
 const parseAdv = s => s.split(' ').map(t => ({ need: t[0] === '*', low: t.replace(/^\*/, '') }));
 const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-// 예문 칠하기: 큰 글자는 파랑 밑줄, small 목록의 말은 주황(작게 쓰는 말)
-const paint = (s, small = []) => s.split(' ').map(w => small.includes(w) ? `<span class="sm">${esc(w)}</span>` : esc(w).replace(/[A-Z]/g, ch => `<b class="cap">${ch}</b>`)).join(' ');
-
-/* ---- 1. 규칙 카드 ---- */
-$('#rules').innerHTML = RULE_CATS.map((c, i) => `<div class="rule${c.isSmall ? ' small' : ''}">
-  <span class="num">${i + 1} / ${RULE_CATS.length}</span>
-  <h3>${c.name}</h3>
-  <div class="ko">${c.ko}</div>
-  <p>${c.rule}</p>
-  <div class="ex">${paint(c.ex, c.small)}</div>
-  <p class="ko">${c.ruleKo}</p>
-  <div class="row"><button class="btn alt" type="button" data-say="${i}">듣기</button><button class="btn" type="button" data-go="${i}">연습하기</button></div>
-</div>`).join('') + `<div class="rule small">
-  <span class="num">기억해요</span>
-  <h3>Small letters stay small</h3>
-  <div class="ko">이건 작게 써요</div>
-  <div class="ex"><span class="sm">dog, school, city, park, today, month, summer, my mom</span></div>
-  <p class="ko">아무나, 아무 곳이나 부르는 말은 작게 써요. 이름이 붙거나 문장 맨 앞일 때만 크게 써요.</p>
-</div>`;
-document.querySelectorAll('[data-say]').forEach(b => b.onclick = () => say(RULE_CATS[+b.dataset.say].ex));
-document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
-  pickCat(+b.dataset.go);
-  $('#practice-title').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-});
+const icon = id => `<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-${id}"/></svg>`;
+// 작은 글자와 큰 글자를 같은 칸에 겹쳐서, 바뀌어도 칸 폭이 그대로예요
+const sw = (low, up) => `<span class="sw"><span class="lo">${esc(low)}</span><span class="up">${esc(up)}</span></span>`;
 
 /* ---- 끝낸 기록: 종류마다 Basic 별, Advanced 별 ---- */
 const DONE_KEY = 'hensieCapsDone';
@@ -306,16 +311,69 @@ function markDone(id, lv) {
   try { localStorage.setItem(DONE_KEY, JSON.stringify(d)); } catch (e) { /* 저장 못 해도 연습은 계속 */ }
 }
 
-/* ---- 2. 연습 ---- */
-let ci = 0, lv = 'b', items = [], qi = 0, firstTry = 0, missed = false, locked = false, nextTimer;
+/* ---- 1. 첫 화면 ---- */
 const starIcon = on => `<svg viewBox="0 0 24 24" class="${on ? 'yes' : ''}"><use href="#star"/></svg>`;
-function drawCats() {
+function drawHome() {
   const d = loadDone();
-  $('#cats').innerHTML = CATS.map((c, i) => `<button class="cat${i === ci ? ' on' : ''}" type="button" data-i="${i}" aria-pressed="${i === ci}">${c.isMix ? '' : (i + 1) + '. '}${c.name}<span class="got" aria-label="Basic ${d[c.id] && d[c.id].b ? '끝' : '아직'}, Advanced ${d[c.id] && d[c.id].a ? '끝' : '아직'}">${starIcon(d[c.id] && d[c.id].b)}${starIcon(d[c.id] && d[c.id].a)}</span></button>`).join('');
-  document.querySelectorAll('.cat').forEach(b => b.onclick = () => pickCat(+b.dataset.i));
+  $('#tiles').innerHTML = CATS.map((c, i) => {
+    const b = d[c.id] && d[c.id].b, a = d[c.id] && d[c.id].a;
+    return `<button class="tile${c.isSmall ? ' small' : ''}${c.isMix ? ' mix' : ''}" type="button" data-i="${i}" aria-label="${c.name}. Basic ${b ? '끝' : '아직'}, Advanced ${a ? '끝' : '아직'}">${icon(c.id)}<span>${c.name}</span><span class="got" aria-hidden="true">${starIcon(b)}${starIcon(a)}</span></button>`;
+  }).join('');
+  document.querySelectorAll('.tile').forEach(b => b.onclick = () => openCat(+b.dataset.i));
 }
-function pickCat(i) { ci = i; startSet(); }
-document.querySelectorAll('.level').forEach(b => b.onclick = () => { lv = b.dataset.lv; startSet(); });
+function backHome() {
+  clearTimeout(nextTimer); clearTimeout(exTimer);
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  $('#lesson').hidden = true; $('#home').hidden = false; drawHome(); scrollTo(0, 0);
+}
+
+/* ---- 2. 수업 카드 ---- */
+let ci = 0, lv = 'b', items = [], qi = 0, firstTry = 0, missed = false, locked = false, nextTimer, exTimer, exDone = false;
+
+function openCat(i) {
+  clearTimeout(nextTimer); clearTimeout(exTimer);
+  ci = i; exDone = !!CATS[i].isMix;
+  const c = CATS[i];
+  $('#home').hidden = true; $('#lesson').hidden = false;
+  $('#lesson').innerHTML = `<div class="lbar"><button class="btn alt" type="button" id="back">&#9664; 다른 종류</button>
+    <div class="lvs"><button class="level" type="button" data-lv="b" aria-pressed="true">Basic</button><button class="level" type="button" data-lv="a" aria-pressed="false">Advanced</button></div></div>
+    <div class="lhead">${icon(c.id)}<p class="rule">${c.rule}</p></div>
+    <div class="exbox${c.isSmall ? ' small' : ''}" id="exbox" ${c.isMix ? 'hidden' : ''}></div>
+    <div id="play" hidden></div>`;
+  $('#back').onclick = backHome;
+  document.querySelectorAll('.level').forEach(b => b.onclick = () => { lv = b.dataset.lv; startSet(); });
+  setupExample(c);
+  startSet(); scrollTo(0, 0);
+}
+
+/* 예문 놀이: 작게 보이는 문장에서 큰 글자가 될 낱말을 눌러요 */
+function setupExample(c) {
+  if (c.isMix) return;
+  const box = $('#exbox'), small = c.small || [];
+  const toks = c.ex.split(' ').map(w => ({ need: /^[A-Z]/.test(w), low: w.toLowerCase(), up: w, sm: small.includes(w) }));
+  let left = toks.filter(t => t.need).length;
+  const prompt = '큰 글자가 될 말을 눌러 봐요';
+  box.innerHTML = `<p class="exmsg" aria-live="polite">${prompt}</p><div class="exwords">${toks.map((t, i) =>
+    `<button class="ew${t.sm ? ' sm' : ''}" type="button" data-i="${i}">${t.need ? sw(t.low, t.up) : esc(t.low)}</button>`).join('')}</div>
+    <button class="btn go" type="button" hidden>Let's practice!</button>`;
+  const msg = box.querySelector('.exmsg'), go = box.querySelector('.go');
+  const startPractice = () => { clearTimeout(exTimer); go.hidden = true; exDone = true; startSet(); };
+  go.onclick = startPractice;
+  box.querySelectorAll('.ew').forEach(b => b.onclick = () => {
+    const t = toks[+b.dataset.i];
+    if (t.need) {
+      if (b.classList.contains('ok')) return;
+      b.classList.add('ok');
+      if (--left === 0) {
+        msg.className = 'exmsg'; msg.textContent = 'Great!';
+        say(c.ex); go.hidden = false; exTimer = setTimeout(startPractice, 3200);
+      }
+    } else {
+      msg.className = 'exmsg pop'; msg.textContent = `"${t.low.replace(/[.,!?]$/, '')}" stays small`;
+      clearTimeout(msg._t); msg._t = setTimeout(() => { if (left > 0) { msg.className = 'exmsg'; msg.textContent = prompt; } }, 1600);
+    }
+  });
+}
 
 function startSet() {
   clearTimeout(nextTimer);
@@ -328,19 +386,15 @@ function startSet() {
     items = (lv === 'b' ? c.basic : c.adv).map(d => ({ c, d }));
   }
   qi = 0; firstTry = 0;
-  drawCats(); show();
+  if (!exDone) { $('#play').hidden = true; return; }
+  $('#play').hidden = false; show();
 }
 
-function head() {
-  const c = CATS[ci], left = items.length - qi;
-  const where = `${c.isMix ? 'Mix' : (ci + 1) + ' / ' + RULE_CATS.length} · ${c.name} · ${lv === 'b' ? 'Basic' : 'Advanced'}`;
-  const dots = items.map((_, i) => `<i class="${i < qi ? 'done' : i === qi ? 'now' : ''}"></i>`).join('');
-  const leftTxt = left > 0 ? `문제 ${Math.min(qi + 1, items.length)} / ${items.length} · ${left === 1 ? '이 문제만 하면 끝!' : left + '개 하면 끝!'}` : '다 했어요!';
-  return `<div class="where"><span class="now">${where}</span><div class="progress" aria-hidden="true">${dots}</div></div><p class="left">${leftTxt}</p>`;
-}
-function remind(it) {
-  const c = CATS[ci].isMix ? it.c : CATS[ci];
-  return `<div class="remind${c.isSmall ? ' small' : ''}"><b>${c.name}</b>: ${c.ruleKo}</div>`;
+const dots = () => `<div class="progress" aria-hidden="true">${items.map((_, i) => `<i class="${i < qi ? 'done' : i === qi ? 'now' : ''}"></i>`).join('')}</div>`;
+// 힌트와 한국어 설명은 틀렸을 때나 힌트 버튼을 눌렀을 때만 보여요
+function showHelp(it) {
+  const h = $('#play .help'); h.hidden = false;
+  h.innerHTML = `<p><b>${esc(it.c.hint)}</b></p><p class="sub">${esc(it.c.ruleKo)}</p>`;
 }
 
 function show() {
@@ -348,58 +402,59 @@ function show() {
   const it = items[qi], play = $('#play');
   if (lv === 'b') {
     const [pre, ok, post] = it.d, ng = flipCase(ok);
-    play.innerHTML = head() + remind(it) +
-      `<div class="qsent">${esc(pre)} <span class="blank">&nbsp;</span>${/^[.,!?]/.test(post) ? '' : ' '}${esc(post)}</div>` +
+    play.innerHTML = dots() +
+      `<div class="qsent">${esc(pre)} <span class="blank"><span>${esc(ok)}</span><span>${esc(ng)}</span></span>${/^[.,!?]/.test(post) ? '' : ' '}${esc(post)}</div>` +
       `<div class="choices">${shuffle([ok, ng]).map(o => `<button class="choice" type="button" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>` +
       tools();
     play.querySelectorAll('.choice').forEach(b => b.onclick = () => pickChoice(b, it));
   } else {
     const toks = parseAdv(it.d), need = toks.filter(t => t.need).length;
-    play.innerHTML = head() + remind(it) +
-      `<p class="task">큰 글자로 바꿔야 하는 말을 <b>모두</b> 눌러요. <b>${need}개</b>를 찾아요.</p>` +
+    play.innerHTML = dots() +
+      `<p class="task">큰 글자가 필요한 말을 <b>모두</b> 눌러요 (${need}개)</p>` +
       `<div class="found" aria-hidden="true">${Array.from({ length: need }, () => starIcon(false)).join('')}</div>` +
-      `<div class="tapsent">${toks.map((t, i) => `<button class="tw" type="button" data-i="${i}">${esc(t.low)}</button>`).join('')}</div>` +
+      `<div class="tapsent">${toks.map((t, i) => `<button class="tw" type="button" data-i="${i}">${t.need ? sw(t.low, cap1(t.low)) : esc(t.low)}</button>`).join('')}</div>` +
       tools();
     let found = 0;
     play.querySelectorAll('.tw').forEach(b => b.onclick = () => {
       if (locked || b.classList.contains('ok')) return;
       const t = toks[+b.dataset.i], m = play.querySelector('.msg');
       if (t.need) {
-        b.textContent = cap1(t.low); b.classList.remove('no', 'hint'); b.classList.add('ok'); b.setAttribute('aria-label', cap1(t.low) + ', 맞았어요');
+        b.classList.remove('no', 'hint'); b.classList.add('ok'); b.setAttribute('aria-label', cap1(t.low) + ', 맞았어요');
         found++; play.querySelectorAll('.found svg')[found - 1].classList.add('yes');
         if (found === need) {
           locked = true; if (!missed) firstTry++;
           m.className = 'msg good'; m.textContent = '맞았어요! 다 찾았어요!';
+          play.querySelector('.help').hidden = true;
           say(toks.map(x => x.need ? cap1(x.low) : x.low).join(' '));
           nextQ();
         } else { m.className = 'msg good'; m.textContent = `맞았어요! ${need - found}개 더 찾아요.`; }
       } else {
         missed = true; b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 1400);
-        m.className = 'msg bad'; m.textContent = `"${t.low}"는 작게 둬요. ` + it.c.hint;
+        m.className = 'msg bad'; m.textContent = `"${t.low}"는 작게 둬요.`; showHelp(it);
       }
     });
   }
   $('#play .hintbtn').onclick = () => giveHint(it);
 }
-function tools() { return `<div class="msg" aria-live="polite"></div><div class="qtools"><button class="btn alt hintbtn" type="button">힌트</button></div>`; }
+function tools() { return `<div class="qtools"><button class="btn alt hintbtn" type="button">힌트</button></div><div class="msg" aria-live="polite"></div><div class="help" hidden></div>`; }
 
 function pickChoice(btn, it) {
   if (locked || btn.disabled) return;
   const [pre, ok, post] = it.d, m = $('#play .msg');
   if (btn.dataset.o === ok) {
     locked = true; if (!missed) firstTry++;
-    btn.classList.add('good'); $('#play .blank').textContent = ok;
+    btn.classList.add('good'); $('#play .blank').classList.add('on');
+    $('#play .help').hidden = true;
     m.className = 'msg good'; m.textContent = '맞았어요!';
     say(joinSent(pre, ok, post));
     nextQ();
   } else {
     missed = true; btn.classList.add('bad'); btn.disabled = true;
-    m.className = 'msg bad'; m.textContent = it.c.hint;
+    m.className = 'msg bad'; m.textContent = '다시 해 봐요!'; showHelp(it);
   }
 }
 function giveHint(it) {
-  const m = $('#play .msg'); missed = true;
-  m.className = 'msg info'; m.textContent = it.c.hint;
+  missed = true; showHelp(it);
   if (lv === 'a') {
     const toks = parseAdv(it.d), btns = [...document.querySelectorAll('#play .tw')];
     const b = btns.find((x, i) => toks[i].need && !x.classList.contains('ok'));
@@ -412,10 +467,10 @@ function nextQ() {
 
 function finish() {
   const c = CATS[ci], play = $('#play');
-  markDone(c.id, lv); drawCats();
+  markDone(c.id, lv);
   const other = lv === 'b' ? 'Advanced 심화 도전' : 'Basic 기본으로 돌아가기';
   const nextCat = (ci + 1) % CATS.length;
-  play.innerHTML = head() + `<div class="result">
+  play.innerHTML = dots() + `<div class="result">
     <div class="score">${firstTry} / ${items.length}</div>
     <p>한 번에 맞힌 개수예요. ${c.name} ${lv === 'b' ? 'Basic' : 'Advanced'} 끝!</p>
     <div class="row">
@@ -425,12 +480,12 @@ function finish() {
     </div></div>`;
   play.querySelector('[data-act="again"]').onclick = () => startSet();
   play.querySelector('[data-act="level"]').onclick = () => { lv = lv === 'b' ? 'a' : 'b'; startSet(); };
-  play.querySelector('[data-act="next"]').onclick = () => pickCat(nextCat);
+  play.querySelector('[data-act="next"]').onclick = () => openCat(nextCat);
   starBurst(firstTry === items.length ? 24 : 10);
   earnStar('capitals', 'caps:' + c.id);
 }
 
-startSet();
+drawHome();
 </script>
 </body>
 </html>

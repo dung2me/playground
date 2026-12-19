@@ -319,9 +319,19 @@ const UNITS = [
   ['poss:quiz', 'Possessives Basic'], ['poss:build', 'Possessives Advanced'],
   ['ask:quiz', 'Questions Basic'], ['ask:build', 'Questions Advanced'],
   ['end:quiz', 'Sentence Endings Basic'], ['end:build', 'Sentence Endings Advanced'],
+  ['parts:quiz', 'Parts of Speech Quiz'],
+  ['full:quiz', 'Full Answers Quiz'],
+  ['full:build', 'Full Answers Build'],
+  ['stretch:grow', 'Stretch a Sentence'],
+  ['stretch:join', 'Stretch: and, but, because'],
+  ['past:quiz', 'Past Words Quiz'],
+  ['past:build', 'Past Words Diary Lines'],
+  ['diary:make', 'My Diary'],
+  ['order:arrange', 'Story Order: Put in order'],
+  ['order:connect', 'Story Order: Add the words'],
 ];
 const UNIT = Object.fromEntries(UNITS);
-const unitColor = u => { const i = UNITS.findIndex(x => x[0] === u); if (i < 0 || i >= 40) return null; return `hsl(${30 + (i % 10) * 3.4} 100% ${46 + Math.floor(i / 10) * 6}%)`; }; // 노랑~주황 10단계 x 밝기 4단계: 40가지가 모두 다름(앞 30개는 예전 색 그대로)
+const unitColor = u => { const i = UNITS.findIndex(x => x[0] === u); if (i < 0 || i >= 50) return null; return `hsl(${30 + (i % 10) * 3.4} 100% ${46 + Math.floor(i / 10) * 6}%)`; }; // 노랑~주황 10단계 x 밝기 4단계: 40가지가 모두 다름(앞 30개는 예전 색 그대로)
 const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], DOWL = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const GOAL = 20;

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammar Island 14: My Diary</title>
+<style>
+/* Hallmark · genre: modern-minimal · theme: custom */
+:root {
+  --color-bg: #fffaf0;
+  --color-card: #ffffff;
+  --color-ink: #26303b;
+  --color-sub: #5b6672;
+  --color-line: #e6dcc8;
+  --color-good: #1f9d55;
+  --color-good-soft: #dcf5e6;
+  --color-bad: #d6453d;
+  --color-star: #ffc81e;
+  --color-white: #ffffff;
+  --color-paper: #f3efe4;
+  --color-shadow: rgba(38, 48, 59, .3);
+  --color-mark: #ffe45c;
+  --color-first: #2f6fe4;  --color-first-soft: #e3edff;
+  --color-then: #0e7a8a;   --color-then-soft: #dcf3f6;
+  --color-after: #c4560a;  --color-after-soft: #ffeadb;
+  --color-fin: #c2185b;    --color-fin-soft: #fde4ee;
+  --font-body: "Segoe UI", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --radius: 22px;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--color-bg); color: var(--color-ink); font-family: var(--font-body); font-size: 20px; line-height: 1.4; }
+main { max-width: 880px; margin: 0 auto; padding: 16px 20px 60px; }
+h1 { font-size: clamp(30px, 6vw, 44px); margin: 10px 0 2px; line-height: 1.15; }
+p { margin: 4px 0; }
+.sub { color: var(--color-sub); }
+button { font: inherit; cursor: pointer; border: 0; color: inherit; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 4px solid var(--color-ink); outline-offset: 3px; }
+.btn { background: var(--color-ink); color: var(--color-white); border-radius: 999px; padding: 10px 22px; min-height: 48px; font-weight: 700; }
+.btn.alt { background: var(--color-card); color: var(--color-ink); border: 2px solid var(--color-ink); }
+.btn:disabled { opacity: .35; cursor: default; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+a.navlink { text-decoration: none; display: inline-flex; align-items: center; margin-top: 4px; }
+
+/* ---- order words strip ---- */
+.strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+.ord { background: var(--color-soft); border: 3px solid var(--color-k); border-radius: 18px; min-height: 52px; padding: 4px 6px; font-size: clamp(18px, 3.6vw, 24px); font-weight: 600; color: var(--color-k); }
+.ord.now { background: var(--color-k); color: var(--color-white); font-weight: 800; }
+.k-first { --color-k: var(--color-first); --color-soft: var(--color-first-soft); }
+.k-then { --color-k: var(--color-then); --color-soft: var(--color-then-soft); }
+.k-after { --color-k: var(--color-after); --color-soft: var(--color-after-soft); }
+.k-fin { --color-k: var(--color-fin); --color-soft: var(--color-fin-soft); }
+.c-first { color: var(--color-first); } .c-then { color: var(--color-then); } .c-after { color: var(--color-after); } .c-fin { color: var(--color-fin); }
+.c-first, .c-then, .c-after, .c-fin { font-weight: 800; }
+
+/* ---- card ---- */
+#stage { display: flex; flex-direction: column; }
+.card { position: relative; background: var(--color-card); border: 2px solid var(--color-line); border-radius: var(--radius); padding: 14px 18px 16px; margin-top: 14px; order: 1; }
+.qtop { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.lvl { font-weight: 800; font-size: 20px; background: var(--color-ink); color: var(--color-white); border-radius: 999px; padding: 2px 16px; }
+.progress { display: flex; gap: 6px; }
+.progress i { width: 14px; height: 14px; border-radius: 50%; background: var(--color-line); display: block; }
+.progress i.now { background: var(--color-ink); }
+.progress i.done { background: var(--color-good); }
+.qask { text-align: center; font-size: 20px; font-weight: 700; color: var(--color-sub); margin: 8px 0 0; }
+.qsent { font-size: clamp(28px, 5.6vw, 42px); font-weight: 800; text-align: center; margin: 6px 0 12px; line-height: 1.5; }
+.bl { display: inline-block; min-width: 2.2em; border-bottom: 5px solid var(--color-ink); padding: 0 8px; }
+.bl.cur { background: var(--color-mark); border-radius: 8px 8px 0 0; }
+.bl.fill { border-bottom-color: var(--color-good); }
+.opts { display: grid; gap: 12px; }
+.opt { background: var(--color-card); border: 4px solid var(--color-k); border-radius: var(--radius); padding: 8px 6px; min-height: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: clamp(20px, 4vw, 26px); font-weight: 800; color: var(--color-ink); }
+.opt svg { width: 56px; height: 56px; fill: none; stroke: var(--color-k); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.opt:hover { background: var(--color-soft); }
+.opt.sel { background: var(--color-soft); box-shadow: 0 0 0 4px var(--color-k) inset; }
+.done-box { text-align: center; padding: 6px 0 4px; }
+.done-box h2 { margin: 6px 0 8px; font-size: clamp(28px, 6vw, 40px); }
+.done-box .note { font-weight: 800; font-size: 24px; color: var(--color-first); margin: 12px 0 4px; }
+
+/* ---- diary notebook ---- */
+#book { order: 2; position: relative; margin-top: 16px; background-color: var(--color-card); background-image: repeating-linear-gradient(transparent 0 43px, var(--color-line) 43px 44px); border: 2px solid var(--color-line); border-radius: var(--radius); padding: 0 18px 0 62px; min-height: 352px; line-height: 44px; font-size: 24px; }
+#book::before { content: ""; position: absolute; left: 44px; top: 0; bottom: 0; width: 3px; background: var(--color-bad); opacity: .45; }
+#book .dt { font-weight: 800; color: var(--color-sub); }
+#book .ln { border-radius: 8px; }
+#book .ln.new { animation: flash 1.6s ease-out; }
+#book .ln.rd { outline: 4px solid var(--color-ink); outline-offset: -2px; background: var(--color-good-soft); }
+#stage.done #book { order: 0; font-size: 28px; min-height: 396px; margin-top: 14px; }
+@keyframes flash { 0% { background: var(--color-mark); } 100% { background: transparent; } }
+@keyframes shake { 25% { transform: translateX(-9px); } 75% { transform: translateX(9px); } }
+
+/* ---- past diaries ---- */
+details { margin-top: 18px; background: var(--color-card); border: 2px solid var(--color-line); border-radius: var(--radius); padding: 0 18px; }
+summary { min-height: 56px; display: flex; align-items: center; font-weight: 800; cursor: pointer; }
+.past { padding: 0 0 12px; }
+.past p { padding: 6px 0; border-top: 1px solid var(--color-line); }
+.past b { color: var(--color-sub); margin-right: 8px; }
+
+/* ---- star burst ---- */
+#stars { position: fixed; inset: 0; z-index: 50; pointer-events: none; display: none; overflow: hidden; }
+#stars.on { display: block; }
+.star { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; color: var(--color-star); animation: fly 2.2s ease-out forwards; }
+.star.hero { width: 220px; height: 220px; margin: -110px 0 0 -110px; animation: pop 2.6s ease-out forwards; }
+@keyframes fly { 0% { transform: translate(0,0) scale(.2) rotate(0); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(var(--rot)); opacity: 0; } }
+@keyframes pop { 0% { transform: scale(0) rotate(-40deg); } 30% { transform: scale(1.2) rotate(8deg); } 55% { transform: scale(1) rotate(0); } 85% { opacity: 1; } 100% { transform: scale(1) rotate(0); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  #book .ln.new { animation: none; }
+  .star { animation-duration: .01s; animation-delay: 1.8s; }
+}
+#hs-toast { position: fixed; left: 50%; bottom: 8%; transform: translateX(-50%); z-index: 90; background: var(--color-ink); color: var(--color-white); border-radius: 999px; padding: 10px 24px; font-weight: 800; font-size: 20px; text-align: center; display: none; max-width: 92vw; }
+#hs-toast.on { display: block; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.4 5.7 21.1l1.5-7.1L1.8 9.2 9 8.4z" fill="currentColor" stroke="#e0a000" stroke-width="1" stroke-linejoin="round"/></symbol>
+</svg>
+
+<main>
+  <a class="btn alt navlink" href="index.html">&#9664; Grammar Island</a>
+  <h1>My Diary</h1>
+  <div class="row"><p class="sub">Pick and make your diary.</p><button class="btn alt" id="hear-all" type="button">소리 듣기 켜짐</button></div>
+
+  <div class="strip" id="strip"></div>
+
+  <div id="stage">
+    <div class="card" id="quiz"></div>
+    <div id="book" aria-live="polite"></div>
+  </div>
+
+  <details id="past"><summary>My diaries</summary><div class="past" id="pastList"></div></details>
+</main>
+<div id="stars" aria-hidden="true"></div>
+<script>
+
+/* ---- 별 쌓기: 연습을 끝내면 별이 기기에 저장되고, 별 달력 페이지가 읽어요 ---- */
+const HS_KEY = 'hensieStars';
+const hsFmt = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function hsToast(t) {
+  let e = document.getElementById('hs-toast');
+  if (!e) { e = document.createElement('div'); e.id = 'hs-toast'; e.setAttribute('role', 'status'); document.body.appendChild(e); }
+  e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 3800);
+}
+function earnStar(game, unit) {
+  let all = {}; try { all = JSON.parse(localStorage.getItem(HS_KEY) || '{}'); } catch (e) { all = {}; }
+  const now = new Date(), k = hsFmt(now), list = all[k] = all[k] || [];
+  if (list.some(x => x.u === unit)) { hsToast('You already got this star today'); return false; } // 같은 연습은 하루에 별 1개
+  const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+  const week = Array.from({ length: 7 }, (_, i) => hsFmt(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i)));
+  const wasFull = week.every(x => (all[x] || []).length > 0);
+  list.push({ u: unit, g: game });
+  try { localStorage.setItem(HS_KEY, JSON.stringify(all)); } catch (e) { return false; }
+  const full = week.every(x => (all[x] || []).length > 0);
+  hsToast(!wasFull && full ? '+1 Star! A star every day this week. Big star waiting in Star Calendar!' : '+1 Star! See it in Star Calendar');
+  return true;
+}
+const $ = s => document.querySelector(s);
+let hearing = true;
+function say(t) {
+  if (!hearing || !('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 0.8;
+  speechSynthesis.speak(u);
+}
+$('#hear-all').onclick = e => { hearing = !hearing; e.target.textContent = hearing ? '소리 듣기 켜짐' : '소리 듣기 꺼짐'; };
+
+function starBurst(n) {
+  const box = $('#stars'); box.innerHTML = ''; box.classList.add('on');
+  const mk = cls => { const d = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); d.setAttribute('viewBox', '0 0 24 24'); d.setAttribute('class', cls); d.innerHTML = '<use href="#star"/>'; box.appendChild(d); return d; };
+  mk('star hero');
+  for (let i = 0; i < n; i++) {
+    const s = mk('star'), a = Math.random() * 6.283, r = 160 + Math.random() * Math.min(innerWidth, innerHeight) * .45;
+    s.style.setProperty('--dx', Math.cos(a) * r + 'px'); s.style.setProperty('--dy', Math.sin(a) * r + 'px');
+    s.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg'); s.style.animationDelay = (Math.random() * .5) + 's';
+  }
+  setTimeout(() => box.classList.remove('on'), 3200);
+}
+
+/* ---- icons: simple round line pictures, 48x48 ---- */
+const P = (x, y, s = 1) => `<circle cx="${x}" cy="${y}" r="${5 * s}"/><path d="M${x - 9 * s} ${y + 20 * s}q0 -${12 * s} ${9 * s} -${12 * s}t${9 * s} ${12 * s}"/>`;
+const CAL = '<rect x="7" y="10" width="34" height="32" rx="5"/><path d="M7 20h34M15 6v8M33 6v8"/>';
+const HEART = 'M24 41S6 30 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24z';
+const WAVE = (y) => `<path d="M4 ${y}q5-5 10 0t10 0 10 0 10 0"/>`;
+const FACE = '<circle cx="24" cy="24" r="19"/>';
+const ICO = {
+  sun: '<circle cx="24" cy="24" r="8"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4"/>',
+  moon: '<path d="M33 8a17 17 0 1 0 8 24A14 14 0 0 1 33 8z"/>',
+  sat: CAL + '<circle cx="24" cy="31" r="4"/>',
+  sund: CAL + '<path d="M24 25v12M18 31h12"/>',
+  park: '<circle cx="24" cy="18" r="12"/><path d="M24 30v14M16 44h16"/>',
+  zoo: '<ellipse cx="24" cy="32" rx="10" ry="8"/><circle cx="11" cy="22" r="4"/><circle cx="20" cy="13" r="4"/><circle cx="28" cy="13" r="4"/><circle cx="37" cy="22" r="4"/>',
+  house: '<path d="M5 24L24 7l19 17M10 21v21h28V21M20 42V30h8v12"/>',
+  beach: '<path d="M13 27a11 11 0 0 1 22 0"/>' + WAVE(36) + WAVE(43),
+  library: '<rect x="7" y="8" width="8" height="34" rx="2"/><rect x="19" y="8" width="8" height="34" rx="2"/><path d="M31 12l8-2 5 31-8 2z"/>',
+  pool: '<path d="M30 6v26M40 6v26M30 14h10M30 24h10"/>' + WAVE(38),
+  mom: P(24, 12) + '<path d="M17 14q-3 12 0 16M31 14q3 12 0 16"/>',
+  dad: P(24, 12) + '<path d="M24 22l-2 4 2 8 2-8z"/>',
+  family: P(13, 14, .7) + P(35, 14, .7) + P(24, 24, .5),
+  friend: P(13, 12, .8) + P(35, 12, .8) + '<path d="M19 30h10"/>',
+  brother: P(15, 12, .9) + P(35, 22, .6),
+  sister: P(24, 12) + '<circle cx="14" cy="16" r="3"/><circle cx="34" cy="16" r="3"/>',
+  soccer: '<circle cx="24" cy="24" r="18"/><path d="M24 15l8 6-3 9H19l-3-9zM24 15V6M32 21l9-3M29 30l5 8M19 30l-5 8M16 21l-9-3"/>',
+  icecream: '<path d="M14 24h20l-10 20z"/><circle cx="24" cy="15" r="9"/>',
+  animals: '<circle cx="24" cy="26" r="15"/><path d="M11 18L10 5l10 7M37 18l1-13-10 7M22 31q2 2 4 0M19 25v1M29 25v1"/>',
+  read: '<path d="M24 12q-8-5-18-3v28q10-2 18 3 8-5 18-3V9q-10-2-18 3zM24 12v28"/>',
+  swim: '<circle cx="32" cy="12" r="5"/><path d="M8 28l10-6 8 4 6-8"/>' + WAVE(38),
+  bike: '<circle cx="11" cy="32" r="8"/><circle cx="37" cy="32" r="8"/><path d="M11 32l8-16h10l8 16M19 16l8 16M26 10h6"/>',
+  dinner: '<circle cx="21" cy="24" r="13"/><circle cx="21" cy="24" r="7"/><path d="M42 6v36M38 6v10a4 4 0 0 0 8 0V6"/>',
+  bath: '<path d="M5 24h38v6a10 10 0 0 1-10 10H15A10 10 0 0 1 5 30zM11 24V12a5 5 0 0 1 10 0"/><circle cx="32" cy="14" r="3"/><circle cx="40" cy="9" r="2"/>',
+  tv: '<rect x="5" y="14" width="38" height="26" rx="4"/><path d="M16 5l8 9 8-9"/>',
+  draw: '<path d="M8 40l3-10L33 8l7 7-22 22zM28 13l7 7"/>',
+  game: '<rect x="4" y="14" width="40" height="22" rx="10"/><path d="M14 21v8M10 25h8"/><circle cx="32" cy="22" r="2"/><circle cx="37" cy="28" r="2"/>',
+  help: `<path d="${HEART}"/>`,
+  bed: '<path d="M4 38V10M4 30h40v8M44 30v-6a6 6 0 0 0-6-6H20v12"/><circle cx="12" cy="24" r="4"/>',
+  night: '<path d="M30 8a15 15 0 1 0 10 22 12 12 0 0 1-10-22z"/><path d="M38 6v6M35 9h6"/>',
+  story: '<rect x="9" y="6" width="30" height="36" rx="4"/><path d="M15 6v36M22 16h11M22 23h11"/>',
+  happy: FACE + '<path d="M16 19v2M32 19v2M14 28q10 12 20 0"/>',
+  excited: FACE + '<path d="M16 18v4M32 18v4M15 28h18q-2 11-9 11t-9-11z"/>',
+  tired: FACE + '<path d="M13 21q3 3 6 0M29 21q3 3 6 0"/><ellipse cx="24" cy="33" rx="4" ry="5"/>',
+  proud: FACE + '<path d="M13 20q3-3 6 0M29 20q3-3 6 0M16 29q8 7 16 0"/>',
+  sad: FACE + '<path d="M16 19v2M32 19v2M16 35q8-8 16 0M16 25v4"/>',
+  fun: '<path d="M24 5l5.5 12 13 1.5-9.7 8.8 2.7 12.9L24 33.4 12.5 40.2l2.7-12.9-9.7-8.8 13-1.5z"/>',
+  learn: '<path d="M17 32c0-3-6-6-6-14a13 13 0 0 1 26 0c0 8-6 11-6 14zM18 38h12M20 43h8"/>',
+  ball: '<circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c-9 8-9 28 0 36M24 6c9 8 9 28 0 36"/>',
+  fam: '<path d="M5 24L24 7l19 17M10 21v21h28V21"/><path d="M24 38S17 33 17 28a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5-7 10-7 10z"/>',
+  miss: P(15, 22, .8) + '<path d="M35 22S27 17 27 12a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-8 10-8 10z"/>',
+};
+const svg = k => `<svg viewBox="0 0 48 48" aria-hidden="true">${ICO[k]}</svg>`;
+
+/* ---- steps: st = color group, o = [word, icon] ---- */
+const STEPS = [
+  { k: 'when', st: 'first', o: [['Today', 'sun'], ['Yesterday', 'moon'], ['On Saturday', 'sat'], ['On Sunday', 'sund']], ask: 'When?' },
+  { k: 'place', st: 'first', o: [['the park', 'park'], ['the zoo', 'zoo'], ["Grandma's house", 'house'], ['the beach', 'beach'], ['the library', 'library'], ['the pool', 'pool']], ask: 'Where did you go?' },
+  { k: 'who', st: 'first', o: [['my mom', 'mom'], ['my dad', 'dad'], ['my family', 'family'], ['my friend', 'friend'], ['my brother', 'brother'], ['my sister', 'sister']], ask: 'Who went with you?' },
+  { k: 'then', st: 'then', o: [['played soccer', 'soccer'], ['ate ice cream', 'icecream'], ['saw animals', 'animals'], ['read books', 'read'], ['swam', 'swim'], ['rode my bike', 'bike']], ask: 'What did you do then?' },
+  { k: 'after', st: 'after', o: [['ate dinner', 'dinner'], ['took a bath', 'bath'], ['watched TV', 'tv'], ['drew a picture', 'draw'], ['played a game', 'game'], ['helped Mom', 'help']], ask: 'What did you do after that?' },
+  { k: 'feel', k2: 'reason', st: 'after', o: [['happy', 'happy'], ['excited', 'excited'], ['tired', 'tired'], ['proud', 'proud'], ['sad', 'sad']],
+    o2: [['it was fun', 'fun'], ['I learned something new', 'learn'], ['I played a lot', 'ball'], ['I helped my family', 'fam'], ['I missed my friend', 'miss']], ask: 'How did you feel?', ask2: 'Why?' },
+  { k: 'fin', st: 'fin', o: [['went to bed', 'bed'], ['said good night', 'night'], ['read a story', 'story']], ask: 'What did you do finally?' },
+];
+const KEYS = STEPS.map(s => s.k);
+const ORD = [['first', 'First'], ['then', 'Then'], ['after', 'After that'], ['fin', 'Finally']];
+/* sentence templates: w(group, text) colors the order words */
+const T = [
+  (c, w) => /^(Today|Yesterday)$/.test(c.when) ? `${c.when} was a fun day.` : `${c.when}, I had a fun day.`,
+  (c, w) => `${w('first', 'First')}, I went to ${c.place}.`,
+  (c, w) => `I went with ${c.who}.`,
+  (c, w) => `${w('then', 'Then')}, I ${c.then}.`,
+  (c, w) => `${w('after', 'After that')}, I ${c.after}.`,
+  (c, w) => `I felt ${c.feel} ${w('after', 'because')} ${c.reason}.`,
+  (c, w) => `${w('fin', 'Finally')}, I ${c.fin}.`,
+];
+const plain = (g, t) => t, colored = (g, t) => `<span class="c-${g}">${t}</span>`;
+const answered = i => i === 5 ? !!(C.feel && C.reason) : !!C[KEYS[i]];
+const textOf = i => T[i](C, plain), htmlOf = i => T[i](C, colored);
+
+/* ---- state ---- */
+let C = {}, step = 0, sub = 0, locked = false, fresh = -1, finished = false, readTok = 0;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const todayLine = () => new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+
+$('#strip').innerHTML = ORD.map(o => `<button type="button" class="ord k-${o[0]}" data-g="${o[0]}">${o[1]}</button>`).join('');
+document.querySelectorAll('.ord').forEach(b => b.onclick = () => say(b.textContent));
+function drawStrip() {
+  const g = finished ? '' : STEPS[step].st;
+  document.querySelectorAll('.ord').forEach(b => b.classList.toggle('now', b.dataset.g === g));
+}
+
+const root = $('#quiz');
+const bl = (key, cur) => `<span class="bl${C[key] ? ' fill' : ''}${cur === key ? ' cur' : ''}">${C[key] || '&nbsp;'}</span>`;
+function frame(i, cur) {
+  const w = colored;
+  return [
+    `${bl('when', cur)}, ...`,
+    `${w('first', 'First')}, I went to ${bl('place', cur)}.`,
+    `I went with ${bl('who', cur)}.`,
+    `${w('then', 'Then')}, I ${bl('then', cur)}.`,
+    `${w('after', 'After that')}, I ${bl('after', cur)}.`,
+    `I felt ${bl('feel', cur)} ${w('after', 'because')} ${bl('reason', cur)}.`,
+    `${w('fin', 'Finally')}, I ${bl('fin', cur)}.`,
+  ][i];
+}
+function show() {
+  const s = STEPS[step], key = sub ? s.k2 : s.k, opts = sub ? s.o2 : s.o;
+  const cols = opts.length === 4 ? 2 : 3;
+  root.className = `card k-${s.st}`;
+  root.innerHTML = `<div class="qtop"><button class="btn alt" type="button" id="back" ${step === 0 && !sub ? 'disabled' : ''}>&#9664; Back</button><span class="lvl">Step ${step + 1} / ${STEPS.length}</span><div class="progress">${STEPS.map((_, i) => `<i class="${i < step ? 'done' : i === step ? 'now' : ''}"></i>`).join('')}</div></div>
+    <p class="qask">${sub ? s.ask2 : s.ask}</p><div class="qsent">${frame(step, key)}</div>
+    <div class="opts" style="grid-template-columns:repeat(${cols},1fr)">${shuffle(opts).map(o => `<button class="opt${C[key] === o[0] ? ' sel' : ''}" type="button" data-v="${o[0].replace(/"/g, '&quot;')}">${svg(o[1])}<span>${o[0]}</span></button>`).join('')}</div>`;
+  root.querySelector('#back').onclick = back;
+  root.querySelectorAll('.opt').forEach(b => b.onclick = () => pick(b.dataset.v));
+  drawStrip();
+}
+function drawBook() {
+  let h = `<div class="dt">${todayLine()}</div>`;
+  for (let i = 0; i < T.length; i++) if (answered(i)) h += `<div class="ln${i === fresh ? ' new' : ''}" data-i="${i}">${htmlOf(i)}</div>`;
+  $('#book').innerHTML = h; fresh = -1;
+}
+function back() {
+  if (locked) return;
+  if (sub) sub = 0; else if (step > 0) step--; else return;
+  show();
+}
+function pick(v) {
+  if (locked) return;
+  const s = STEPS[step];
+  if (s.k2 && !sub) { C[s.k] = v; sub = 1; say(`I felt ${v}.`); show(); return; }
+  C[sub ? s.k2 : s.k] = v; sub = 0;
+  locked = true; fresh = step; drawBook(); say(textOf(step));
+  root.querySelectorAll('.opt').forEach(b => b.classList.toggle('sel', b.dataset.v === v));
+  setTimeout(() => {
+    locked = false;
+    const nx = KEYS.findIndex((_, i) => !answered(i));
+    if (nx < 0) finish(); else { step = nx; show(); }
+  }, 1100);
+}
+
+/* ---- finish, read aloud, save ---- */
+function saveDiary() {
+  let all = []; try { all = JSON.parse(localStorage.getItem('hensieDiaries') || '[]'); } catch (e) { all = []; }
+  if (!Array.isArray(all)) all = [];
+  all.push({ date: hsFmt(new Date()), lines: T.map((_, i) => textOf(i)) });
+  try { localStorage.setItem('hensieDiaries', JSON.stringify(all.slice(-30))); } catch (e) {}
+  drawPast();
+}
+function drawPast() {
+  let all = []; try { all = JSON.parse(localStorage.getItem('hensieDiaries') || '[]'); } catch (e) { all = []; }
+  if (!Array.isArray(all)) all = [];
+  const list = all.slice(-5).reverse();
+  $('#pastList').innerHTML = list.length ? list.map(d => `<p><b>${d.date}</b>${d.lines[0]}</p>`).join('') : '<p class="sub">No diary yet.</p>';
+}
+function finish() {
+  finished = true; readTok++;
+  $('#stage').classList.add('done');
+  root.className = 'card';
+  root.innerHTML = `<div class="done-box"><h2>My Diary</h2><div class="row" style="justify-content:center"><button class="btn" type="button" id="readAll">Read my diary</button><button class="btn alt" type="button" id="again">Make another</button></div><p class="note">Now write it in your notebook!</p></div>`;
+  $('#readAll').onclick = readAll; $('#again').onclick = restart;
+  drawStrip(); drawBook(); saveDiary();
+  starBurst(24); earnStar('diary', 'diary:make');
+}
+function readAll() {
+  const tok = ++readTok, lines = [...document.querySelectorAll('#book .ln')];
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  let i = 0;
+  const next = () => {
+    if (tok !== readTok) return;
+    lines.forEach(l => l.classList.remove('rd'));
+    if (i >= lines.length) return;
+    const l = lines[i++]; l.classList.add('rd');
+    let went = false; const go = () => { if (!went) { went = true; next(); } };
+    if (hearing && 'speechSynthesis' in window) {
+      const u = new SpeechSynthesisUtterance(l.textContent); u.lang = 'en-US'; u.rate = 0.8;
+      u.onend = go; u.onerror = go; speechSynthesis.speak(u);
+    }
+    setTimeout(go, Math.max(2200, l.textContent.length * 160)); // 소리가 안 나와도 다음 줄로
+  };
+  next();
+}
+function restart() {
+  readTok++; if ('speechSynthesis' in window) speechSynthesis.cancel();
+  C = {}; step = 0; sub = 0; finished = false; locked = false;
+  $('#stage').classList.remove('done'); drawBook(); show();
+}
+drawBook(); show(); drawPast();
+</script>
+</body>
+</html>
